@@ -2,6 +2,7 @@
 const fs = require("fs");
 const path = require("path");
 const profile = require("../data/profile");
+const resume = require("../data/resume");
 const projects = require("../data/projects");
 
 const SITE = "https://astralbuild.dev";
@@ -20,15 +21,15 @@ ${urls.map((u) => `  <url>\n    <loc>${SITE}${u}</loc>\n    <lastmod>${today}</l
 );
 
 const own = projects.filter((p) => !profile.experience.some((j) => j.project === p.slug));
-const jobs = profile.experience
+const jobs = resume.experience
   .map(
     (j) =>
       `### ${j.company}: ${j.role}\n${j.dates}, ${j.place}\n\n${j.points
         .map((p) => `- **${p.name}.** ${p.text}`)
-        .join("\n")}\n\nBuilt with ${j.stack.join(", ")}.`
+        .join("\n")}`
   )
   .join("\n\n");
-const background = profile.background
+const background = resume.background
   .map((b) => `- **${b.name}:** ${b.href ? `[${b.text}](${b.href})` : b.text}`)
   .join("\n");
 
@@ -48,7 +49,7 @@ ${jobs}
 
 ${own.map((p) => `### ${p.title}\n${p.role}, ${p.dates}. ${SITE}/works/${p.slug}\n\n${p.line} ${p.summary}\n\nBuilt with ${p.stack.join(", ")}.`).join("\n\n")}
 
-## Skills and tools
+## Tools and background
 
 ${background}`
 );

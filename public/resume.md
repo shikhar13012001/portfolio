@@ -9,28 +9,22 @@ ishgupta2015@gmail.com | https://astralbuild.dev | https://github.com/shikhar130
 ### American Express: Software Engineer, Automation & Tools
 January 2025 to present, Bengaluru, India
 
-- **Autonomous JUnit generation.** Built a VS Code extension that generates JUnit tests for Java codebases, combining AST parsing with LLMs. A build, validate and fix loop with JaCoCo coverage analysis and automated retries repairs broken tests. Cut test-creation time by about 20%.
-- **Skills-PM, a package manager for Claude skills.** Designed and built a terminal package manager in TypeScript, Ink and Octokit, with multi-registry federation, lock-file management and GitHub API integration. 12+ teams can find and install 15,000+ skills without redundant clones.
-- **Record linkage for France bill payments.** Designed an 8-stage adjudication pipeline that pairs Fellegi-Sunter probabilistic scoring with a calibrated LightGBM classifier over a 25-feature name-comparison vector, served through a Flask REST API.
-- **Review agents and observability.** Built pull request review agents on OpenCode and a Confluence-to-video documentation pipeline on Remotion and Claude. Worked on OpenTelemetry instrumentation, Dependabot upgrades and EarlyBird secrets scanning across services.
-
-Built with TypeScript, Java, Python, VS Code API, JaCoCo, LightGBM, Flask, Octokit, OpenTelemetry.
+- **JUnit test generator.** A VS Code extension that writes JUnit tests for Java codebases on its own, using LLMs, AST parsing and a build, validate and fix loop. With JaCoCo coverage analysis and automated retries, it cut test-creation time by about 20%.
+- **Skills-PM.** A terminal package manager for the internal Claude skills ecosystem, built with TypeScript, Ink and Octokit. It federates several registries and uses a lock file, so 12+ teams can find and install 15,000+ skills without cloning the same repositories again.
+- **Record linkage for France bill payments.** An 8-stage adjudication pipeline that pairs Fellegi-Sunter probabilistic scoring with a calibrated LightGBM classifier over 25 name-comparison features, served through a Flask REST API.
+- **Automation around the codebase.** Pull request review agents on OpenCode, a pipeline that turns Confluence pages into videos with Remotion and Claude, and OpenTelemetry, Dependabot and secrets-scanning work across services.
 
 ### Nasdaq: Software Engineering Intern
 June to July 2024, Remote
 
-- **RAG backend for sensitive documents.** Developed the Spring Boot MVC backend of a conversational RAG agent over large, sensitive documents, using Azure OpenAI and prompt advisors. Improved processing accuracy by about 30%.
-- **Parallel embedding framework.** Designed and implemented a parallel processing framework for batch embedding creation, cutting document indexing time by about 80%. Also built a prototype iOS client, connected to the backend through Alamofire.
-
-Built with Java, Spring Boot, Azure OpenAI, RAG, iOS, Alamofire.
+- **Document assistant.** The backend for a RAG agent over large, sensitive documents, built with Spring Boot and Azure OpenAI. It improved processing accuracy by about 30%.
+- **Parallel embedding.** A framework that creates embeddings in parallel batches and cut document indexing time by about 80%. I also built a prototype iOS app on top of the backend.
 
 ### Futurepedia: Software Engineering Intern, Full Stack
 October 2022 to June 2024, Remote
 
-- **Vector search and scale.** Scaled a Next.js and Sanity CMS platform on Vercel to 200,000+ users, and led the integration of Typesense vector search, which improved search precision by about 60%.
-- **Serverless caching and page performance.** Added serverless caching with Upstash Redis and custom lazy-loaded YouTube embeds. Cut operating costs by about 19%, raised the Lighthouse score by about 20 points and improved conversions by about 15%.
-
-Built with Next.js, Sanity, Typesense, Upstash Redis, Vercel.
+- **Search and scale.** Took a Next.js and Sanity platform to 200,000+ users, and led the move to Typesense vector search, which improved search precision by about 60%.
+- **Cost and speed.** Serverless caching and lazy-loaded embeds cut operating costs by about 19%, raised the Lighthouse score by about 20 points and improved conversions by about 15%.
 
 ## Projects
 
@@ -62,14 +56,12 @@ A video editor in the browser for speed ramps. Draw a speed curve, and it retime
 
 Built with React, Zustand, HTML Canvas, FFmpeg.wasm, RIFE, Whisper.
 
-## Skills and tools
+## Tools and background
 
 - **Languages:** Java, Python, TypeScript, JavaScript, C++, Kotlin
-- **AI agents and LLMs:** RAG, tool calling, MCP, Claude, Azure OpenAI, Ollama, LangChain, Vercel AI SDK, LiveKit, Whisper
-- **Machine learning and search:** LightGBM, probabilistic record linkage, embeddings, Typesense, Pinecone
-- **Backend and data:** Spring Boot, Node.js, Express, Flask, PostgreSQL, MongoDB, Redis, Firebase, Twilio
-- **Infrastructure and testing:** Docker, Kubernetes, GitHub Actions, OpenTelemetry, Vercel, Playwright, Puppeteer, JUnit, JaCoCo
-- **Frontend and media:** Next.js, React, Sanity, Remotion, FFmpeg, Canvas, terminal apps with Ink
+- **AI and data:** RAG, tool calling, MCP, Vercel AI SDK, LangChain, Azure OpenAI, Claude, Ollama, Whisper, LightGBM, Typesense
+- **Backend and infrastructure:** Spring Boot, Node.js, Express, Flask, PostgreSQL, Redis, Docker, Kubernetes, GitHub Actions, OpenTelemetry, Twilio
+- **Product:** Next.js, React, Remotion, FFmpeg, Canvas, terminal apps with Ink
 - **Education:** Integrated Master’s (dual degree) in Information Technology, IIIT Gwalior, 2020 to 2025
 - **Competitive programming:** Codeforces Expert, highest rating 1660. LeetCode rating 1806. Ranked 170 of 22,000+ in Codeforces Round 863 (Div. 3)
 - **Open source:** [monk-minal, a typing test for the terminal](https://www.npmjs.com/package/monk-minal)

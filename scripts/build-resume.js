@@ -3,7 +3,7 @@
 const fs = require("fs");
 const path = require("path");
 const { chromium } = require("playwright");
-const profile = require("../data/profile");
+const profile = { ...require("../data/profile"), ...require("../data/resume") };
 const projects = require("../data/projects");
 
 const root = path.join(__dirname, "../public");
@@ -48,12 +48,12 @@ const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>
 @font-face{font-family:S;src:url(${uri("fonts/SpaceGrotesk-Variable.woff2", "font/woff2")});font-weight:300 700}
 @page{size:A4;margin:9mm 13mm 8mm}
 *{margin:0;padding:0;box-sizing:border-box}
-body{font:400 8.5pt/1.3 S;color:#17163f;font-variant-ligatures:none}
+body{font:400 8.5pt/1.33 S;color:#17163f;font-variant-ligatures:none}
 a{color:#1f1cb0;text-decoration:none}
 .head{display:flex;justify-content:space-between;align-items:flex-end}
 h1{font:400 31pt/1 G;color:#1f1cb0}
 .contact{text-align:right;line-height:1.45}
-h2{font:600 10.5pt/1 S;color:#1f1cb0;margin:6pt 0 3pt;padding-top:5pt;border-top:1pt solid #1f1cb0}
+h2{font:600 10.5pt/1 S;color:#1f1cb0;margin:7pt 0 3.5pt;padding-top:5.5pt;border-top:1pt solid #1f1cb0}
 article{margin-bottom:3.5pt}
 article header{display:flex;justify-content:space-between}
 h3{font:600 9pt/1.4 S}
@@ -69,7 +69,7 @@ ${link("https://www.linkedin.com/in/shikhar-gupta-71ab59201", "linkedin.com/in/s
 <h2>Projects</h2>${own}
 <h2>Skills</h2>${skills}
 <h2>Education</h2>${profile.education.map((e) => `<article><header><p><b>${e.name}.</b> ${e.text}</p><span>${e.dates}</span></header></article>`).join("")}
-<h2>Competitive programming</h2><p>${profile.achievements.map((a) => `<b>${a.href ? link(a.href, a.name) : a.name}:</b> ${a.text}.`).join(" ")}</p>
+<h2>Competitive programming</h2>${profile.achievements.map((a) => `<p><b>${a.href ? link(a.href, a.name) : a.name}:</b> ${a.text}</p>`).join("")}
 </body></html>`;
 
 (async () => {
