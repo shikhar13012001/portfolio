@@ -12,7 +12,7 @@ module.exports = {
   onColor: "#1f0e05",
   role: "Founder and full-stack engineer",
   dates: "2025 to present",
-  links: [{ label: "Visit schedurx.com", href: "https://schedurx.com" }],
+  links: [{ label: "Visit schedurx.com", href: "https://www.schedurx.com/" }],
   cover: { src: `${dir}/background.png`, width: 1282, height: 856, alt: "ScheduRx homepage with the clinic dashboard on a laptop and phone" },
   flow: {
     columns: [

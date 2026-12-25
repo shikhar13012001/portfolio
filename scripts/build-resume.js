@@ -30,7 +30,7 @@ const own = projects
   .filter((p) => !profile.experience.some((j) => j.project === p.slug))
   .map((p) =>
     row(
-      [link(`${SITE}/works/${p.slug}`, p.title), ...p.links.map((l) => link(l.href, l.href.replace(/^https:\/\/|\/$/g, "")))].join(", "),
+      [link(`${SITE}/works/${p.slug}`, p.title), ...p.links.map((l) => link(l.href, l.href.replace(/^https:\/\/(www\.)?|\/$/g, "")))].join(", "),
       p.dates,
       "",
       `<p>${p.line} ${p.summary} Built with ${p.stack.join(", ")}.</p>`

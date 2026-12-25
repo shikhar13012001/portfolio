@@ -2,6 +2,6 @@
 module.exports = [
   require("./postmortemeng"),
   require("./schedurx"),
-  require("./rampify"),
+  require("./rampcut"),
   require("./futurepedia"),
 ];

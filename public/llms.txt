@@ -6,7 +6,7 @@
 
 - [PostMortemEng](https://astralbuild.dev/works/postmortemeng): A team of AI agents that turns the story of an engineering failure into a narrated YouTube Short. Making one used to take 6 to 10 hours. The pipeline takes about 7 minutes, and a reviewer between every stage stops bad output before it turns into a broken video.
 - [ScheduRx](https://astralbuild.dev/works/schedurx): A clinic operating system for independent doctors in India: a staff dashboard, a booking site and a phone agent. Three separate apps share one API that owns the data. The phone agent has to ask that API for everything.
-- [Rampify](https://astralbuild.dev/works/rampify): A video editor in the browser for speed ramps. Draw a speed curve, and it retimes the footage to match. FFmpeg can’t follow a smooth curve, so Rampify breaks it into many short constant-speed pieces. Footage never leaves the browser.
+- [Rampcut](https://astralbuild.dev/works/rampcut): A video editor in the browser for speed ramps. Draw a speed curve, and it retimes the footage to match. FFmpeg can’t follow a smooth curve, so Rampcut breaks it into many short constant-speed pieces. Footage never leaves the browser.
 - [Futurepedia](https://astralbuild.dev/works/futurepedia): A directory of AI tools and news used by more than 200,000 people. I worked across the stack for 20 months, on search, page speed and running costs.
 
 ## How the checks work

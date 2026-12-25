@@ -42,12 +42,12 @@ A clinic operating system for independent doctors in India: a staff dashboard, a
 
 Built with Next.js 14, TypeScript, Express 5, Supabase, Firebase Auth, TanStack Query, Zustand, Stripe, Twilio, ElevenLabs, Vercel AI SDK, Nettu Scheduler.
 
-### Rampify
-Creator and engineer, 2025 to present. https://astralbuild.dev/works/rampify
+### Rampcut
+Creator and engineer. Formerly called Rampify, 2025 to present. https://astralbuild.dev/works/rampcut
 
-A video editor in the browser for speed ramps. Draw a speed curve, and it retimes the footage to match. FFmpeg can’t follow a smooth curve, so Rampify breaks it into many short constant-speed pieces. Footage never leaves the browser.
+A video editor in the browser for speed ramps. Draw a speed curve, and it retimes the footage to match. FFmpeg can’t follow a smooth curve, so Rampcut breaks it into many short constant-speed pieces. Footage never leaves the browser.
 
-Built with React, Zustand, HTML Canvas, FFmpeg.wasm.
+Built with React, Zustand, HTML Canvas, FFmpeg.wasm, RIFE, Whisper.
 
 ## Tools and background
 

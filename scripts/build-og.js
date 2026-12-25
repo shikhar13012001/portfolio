@@ -36,7 +36,7 @@ const card = (p) => `${base}<body style="background:${p.color};color:${p.onColor
 <div style="width:${p.videos ? 740 : 600}px;padding:62px 40px 54px 64px;display:flex;flex-direction:column">
 <h1 style="font-size:${p.title.length > 10 ? 100 : 92}px">${p.title}</h1><p style="margin-top:30px">${p.line}</p>
 <p style="margin-top:auto;font-size:26px">Shikhar Gupta, astralbuild.dev</p></div>
-<div style="flex:1;background:url(${uri(p.videos ? p.videos[0].poster : p.cover.src, p.videos ? "image/jpeg" : "image/png")}) ${p.videos ? "center" : "80% center"}/cover"></div></body>`;
+<div style="flex:1;background:url(${uri(p.videos ? p.videos[0].poster : p.cover.src, /jpg$/.test(p.videos ? p.videos[0].poster : p.cover.src) ? "image/jpeg" : "image/png")}) ${p.videos ? "center" : "80% center"}/cover"></div></body>`;
 
 (async () => {
   const browser = await chromium.launch();

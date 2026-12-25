@@ -11,7 +11,7 @@ module.exports = {
   onColor: "#eaf0ff",
   role: "Software engineering intern, full stack",
   dates: "October 2022 to June 2024",
-  links: [{ label: "Visit futurepedia.io", href: "https://futurepedia.io/" }],
+  links: [{ label: "Visit futurepedia.io", href: "https://www.futurepedia.io/" }],
   cover: { src: `${dir}/background.png`, width: 1152, height: 656, alt: "Futurepedia homepage at an angle" },
   resultsColumns: ["Change", "What moved", "By how much"],
   results: [

@@ -17,12 +17,14 @@ const nextConfig = {
       // The resume, GitHub profile and older listings still link to the
       // original Vercel URL — forward it to the canonical domain so there is
       // only one indexable copy of the site.
-      {
+      ...["portfolio-bay-one-50.vercel.app", "www.astralbuild.dev"].map((value) => ({
         source: "/:path*",
-        has: [{ type: "host", value: "portfolio-bay-one-50.vercel.app" }],
+        has: [{ type: "host", value }],
         destination: "https://astralbuild.dev/:path*",
         permanent: true,
-      },
+      })),
+      // Rampify was renamed Rampcut.
+      { source: "/works/rampify", destination: "/works/rampcut", permanent: true },
       ...legacy.map((source) => ({
         source,
         destination: "/",
