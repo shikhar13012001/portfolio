@@ -1,33 +1,30 @@
-import ProjectImage1 from "../../public/works/futurepedia/SS1.png";
-import ProjectImage2 from "../../public/works/futurepedia/SS2.png";
-import ProjectImage3 from "../../public/works/futurepedia/SS3.png";
-import ProjectImage4 from "../../public/works/futurepedia/SS4.png";
-import ProjectImage6 from "../../public/works/futurepedia/SS6.png";
-import ProjectImage7 from "../../public/works/futurepedia/SS7.png";
-import background from "../../public/works/futurepedia/background.png";
-import Mood from "../../public/works/futurepedia/moodboard/moodboard.png";
-
-export const ProjectDetails = {
+const dir = "/works/futurepedia";
+module.exports = {
+  slug: "futurepedia",
   title: "Futurepedia",
-  seoDescription: `Futurepedia is the go-to place for AI tools and news, scaled to 200,000+ users on Next.js and Sanity CMS.`,
-  description: `Futurepedia is the go-to place for AI tools and news, serving 200,000+ AI enthusiasts. I worked full-stack across the platform, from vector search to performance and infrastructure cost.`,
-  startDate: "October 2022",
-  endDate: "June 2024",
-  background: background,
-  role: "Software Engineering Intern — Full Stack",
-  techStack:
-    "Next.js, Sanity CMS, Vercel, Typesense, Upstash Redis, Firebase, Google Cloud, Google Analytics",
-  architecture: `Scaled a Next.js + Sanity CMS platform to 200,000+ users on Vercel. Led integration of Typesense vector search to replace basic keyword search, improving search precision by roughly 60%. Added serverless caching with Upstash Redis and shipped custom lazy-loaded YouTube embeds, which cut operational costs by about 19%, lifted the Lighthouse performance score by roughly 20 points, and improved conversions by about 15%.`,
-  Mood: Mood,
-  screenshots: [
-    ProjectImage1,
-    ProjectImage2,
-    ProjectImage3,
-    ProjectImage4,
-    ProjectImage6,
-    ProjectImage7,
+  line: "A directory of AI tools and news used by more than 200,000 people.",
+  summary: "I worked across the stack for 20 months, on search, page speed and running costs.",
+  seoTitle: "Futurepedia: AI tools directory",
+  seoDescription:
+    "Futurepedia is a directory of AI tools and news, scaled to 200,000+ users on Next.js and Sanity, with Typesense vector search.",
+  color: "#14264f",
+  onColor: "#eaf0ff",
+  role: "Software engineering intern, full stack",
+  dates: "October 2022 to June 2024",
+  links: [{ label: "Visit futurepedia.io", href: "https://www.futurepedia.io/" }],
+  cover: { src: `${dir}/background.png`, width: 1152, height: 656, alt: "Futurepedia homepage at an angle" },
+  resultsColumns: ["Change", "What moved", "By how much"],
+  results: [
+    { measure: "Typesense vector search instead of keyword search", before: "Search precision", after: "About 60% better" },
+    { measure: "Serverless caching with Upstash Redis, and lazy-loaded YouTube embeds", before: "Operating cost", after: "About 19% lower" },
+    { measure: "The same caching and embed work", before: "Lighthouse performance score", after: "About 20 points higher" },
+    { measure: "The same caching and embed work", before: "Conversions", after: "About 15% higher" },
   ],
-  impact: "200K+ users · 60% better search precision · 19% lower infra cost",
-  stack: ["Next.js", "Sanity CMS", "Typesense", "Upstash Redis", "Vercel"],
-  liveUrl: "https://futurepedia.io/",
+  gallery: [
+    { src: `${dir}/SS1.png`, width: 1899, height: 1075, alt: "Futurepedia homepage with search and trending AI tools" },
+    { src: `${dir}/SS2.png`, width: 1505, height: 857, alt: "Tool cards with ratings, pricing and tags" },
+    { src: `${dir}/SS7.png`, width: 1728, height: 1117, alt: "Desktop and mobile layouts side by side" },
+    { src: `${dir}/SS6.png`, width: 1920, height: 1080, alt: "Form for submitting a new AI tool" },
+  ],
+  stack: ["Next.js", "Sanity CMS", "Typesense", "Upstash Redis", "Firebase", "Google Cloud", "Vercel"],
 };

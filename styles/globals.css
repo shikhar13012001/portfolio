@@ -1,149 +1,157 @@
-/* font set — self-hosted */
 @font-face {
   font-family: "Space Grotesk";
-  src: url("/fonts/SpaceGrotesk-Light.woff2") format("woff2");
-  font-weight: 300;
+  src: url("/fonts/SpaceGrotesk-Variable.woff2") format("woff2");
+  font-weight: 300 700;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
   font-family: "Ginger";
-  src: url("/fonts/Ginger.otf");
+  src: url("/fonts/Ginger.otf") format("opentype");
   font-display: swap;
 }
-html, body{
-  overscroll-behavior: none;
+
+:root {
+  --paper: #eceef6;
+  --raised: #f7f8fc;
+  --ink: #1f1cb0;
+  --text: #17163f;
+  --muted: #575a86;
+  --line: #c5c9e2;
+  /* Red means one thing: an output that failed a check. */
+  --reject: #ff6257;
+  --project: var(--ink);
+  --on-project: var(--paper);
+  --display: "Ginger", "Times New Roman", serif;
+  --body: "Space Grotesk", system-ui, sans-serif;
+  --gutter: clamp(20px, 5vw, 64px);
+  /* Left edge of .wrap content, for full-bleed blocks that align with it. */
+  --edge: max(var(--gutter), calc(50% - 600px));
+  color-scheme: light;
 }
-a {
-  text-decoration: none;
-}
-/* Standard visually-hidden pattern: invisible to sighted users, still read
-   by screen readers, crawlers, and text extractors. Not display:none/
-   visibility:hidden, which those tools skip identically to sighted users. */
-.visually-hidden {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  padding: 0;
-  margin: -1px;
-  overflow: hidden;
-  clip: rect(0, 0, 0, 0);
-  white-space: nowrap;
-  border: 0;
-}
-.SpaceFont {
-  font-family: "Space Grotesk", sans-serif !important;
-}
-* {
-  margin: 0;
-  padding: 0;
+
+*,
+*::before,
+*::after {
   box-sizing: border-box;
-  font-family: "Ginger", cursive !important;
-  color: white !important;
 }
-.App {
-  text-align: center;
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
 }
 body {
-  background-color: #060606;
-  overflow-x: hidden;
+  margin: 0;
+  background: var(--paper);
+  color: var(--text);
+  font: 400 1.0625rem/1.6 var(--body);
+  -webkit-font-smoothing: antialiased;
 }
-span.important-word {
-  color: #7176eb !important;
+h1,
+h2,
+h3,
+p,
+dl,
+dd,
+ul,
+ol,
+figure {
+  margin: 0;
+  padding: 0;
 }
-
-.margin-left {
-  margin-left: 20% !important;
+ul,
+ol {
+  list-style: none;
 }
-.margin-left-short {
-  margin-left: 10% !important;
+h1,
+h2 {
+  color: var(--ink);
+  font-family: var(--display);
+  font-weight: 400;
+  text-wrap: balance;
 }
-.heroCaption {
-  margin-left: 10px;
+p {
+  text-wrap: pretty;
 }
-#pointer-dot {
-  left: 0;
-  top: 0;
-  width: 0;
-  height: 0;
-  border: 5px solid #7176eb !important;
-  position: fixed;
-  border-radius: 5px;
-  z-index: 101;
-  pointer-events: none;
-  transition: border-color 0.5s;
-}
-
-#pointer-ring {
-  left: 0;
-  top: 0;
-  width: 0;
-  height: 0;
-  padding: 15px;
-  border: 2px solid #7176eb;
-  position: fixed;
-  border-radius: 100px;
-  z-index: 102;
-  pointer-events: none;
-}
-
-html {
-  cursor: none !important;
-}
-
 a {
-  cursor: none !important;
+  color: inherit;
+  text-underline-offset: 0.22em;
+  text-decoration-thickness: 1px;
+}
+a:hover {
+  text-decoration-color: var(--ink);
+}
+:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 4px;
+  border-radius: 2px;
+}
+img,
+video {
+  max-width: 100%;
+}
+::selection {
+  background: var(--ink);
+  color: var(--paper);
+}
+[id] {
+  scroll-margin-top: 96px;
 }
 
-.GrayColor {
-  color: #747083 !important;
-}
-
-.layout {
+.wrap {
   width: 100%;
-  min-height: 100vh;
+  max-width: 1328px;
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+.button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 0 22px;
+  border: 1.5px solid currentColor;
+  border-radius: 4px;
+  background: transparent;
+  color: inherit;
+  font: 500 1rem/1 var(--body);
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.15s;
+  touch-action: manipulation;
+}
+.button:hover {
+  text-decoration: underline;
+}
+.button.primary {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--paper);
+}
+.button.primary:hover {
+  background: var(--text);
+}
+.skip {
+  position: absolute;
+  left: 12px;
+  top: -80px;
+  z-index: 20;
+}
+.skip:focus {
+  top: 12px;
+  background: var(--paper);
 }
 
-.circular-text {  
-  margin: 20px;
-  -webkit-animation: spin 2s linear infinite;
-  -moz-animation: spin 2s linear infinite;
-  animation: spin 10s linear infinite;
-}
-
-@keyframes spin {
-  0% {
-    transform: rotate(0deg);
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
   }
-  100% {
-    transform: rotate(360deg);
+  * {
+    transition: none !important;
   }
 }
 
-
-.vigentte{
-  background: linear-gradient(
-    180deg,
-    rgba(0, 0, 0, 0) 0%,
-    rgba(0, 0, 0, 1) 100%
-  );
-  pointer-events: none;
-  position: fixed;
-  width: 100%; 
-  bottom: 0;
-  height: 200px; 
-  z-index: 2;
-
+/* next/image sets width and height; let the container decide the size. */
+img {
+  display: block;
+  width: 100%;
+  height: auto;
 }
-
-/* 404 design */
-.bg { 
-  font-weight: 800;
-  text-transform: uppercase;
-  background: url('https://themes10.win/wp-content/uploads/2022/07/macos-Monterey-Sock-Blue-Light-4K-Desktop-Wallpaper-1024x576.jpg') 0 0 / cover no-repeat;
-  color: #de466c;
-  -webkit-background-clip: text;
-
-  -webkit-text-fill-color: transparent;
-}
-/* 404 design end */

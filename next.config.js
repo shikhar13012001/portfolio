@@ -11,19 +11,35 @@ const nextConfig = {
       "/works/louvre",
       "/works/louvre-meaux",
       "/works/prospero",
+      "/works/stimuler",
     ];
-    return legacy.map((source) => ({
-      source,
-      destination: "/",
-      permanent: true,
-    }));
+    return [
+      // The resume, GitHub profile and older listings still link to the
+      // original Vercel URL — forward it to the canonical domain so there is
+      // only one indexable copy of the site.
+      ...["portfolio-bay-one-50.vercel.app", "www.astralbuild.dev"].map((value) => ({
+        source: "/:path*",
+        has: [{ type: "host", value }],
+        destination: "https://astralbuild.dev/:path*",
+        permanent: true,
+      })),
+      // Rampify was renamed Rampcut.
+      { source: "/works/rampify", destination: "/works/rampcut", permanent: true },
+      ...legacy.map((source) => ({
+        source,
+        destination: "/",
+        permanent: true,
+      })),
+    ];
   },
   headers: async () => {
-    // MUI/Emotion inject <style> tags at runtime with no nonce wiring in this
-    // app, so style-src needs 'unsafe-inline'. script-src/connect-src allow
+    // next/image and the per-project colours use inline style attributes, so
+    // style-src needs 'unsafe-inline'. script-src/connect-src allow
     // Vercel Speed Insights' known script + beacon hosts. form-action is
     // scoped to 'self' plus getform.io, which is where the contact form
     // actually posts (a plain HTML form submit, not fetch/XHR).
+    // Builds use --webpack because Turbopack adds an inline script that this
+    // policy blocks, which would leave every button on the site dead.
     const csp = [
       "default-src 'self'",
       "script-src 'self' https://va.vercel-scripts.com",
