@@ -13,6 +13,13 @@ module.exports = {
       failure: "The broken test goes back to be fixed and tried again",
     },
     {
+      system: "Provebug",
+      context: "Personal project",
+      generates: "AI testers report bugs in a web product",
+      checks: "Code repeats the steps twice in a clean browser, then a separate reviewer reads the facts",
+      failure: "The report is marked as disputed or not repeated, and kept out of the proven list",
+    },
+    {
       system: "PostMortemEng",
       context: "Personal project",
       generates: "Agents write the script, art direction and components for a video",
@@ -112,7 +119,7 @@ module.exports = {
     { name: "Languages", text: "Java, Python, TypeScript, JavaScript, C++, Kotlin" },
     {
       name: "AI and data",
-      text: "RAG, tool calling, Vercel AI SDK, LangChain, Azure OpenAI, Claude, Ollama, Whisper, LightGBM, Typesense",
+      text: "RAG, tool calling, MCP, Vercel AI SDK, LangChain, Azure OpenAI, Claude, Ollama, Whisper, LightGBM, Typesense",
     },
     {
       name: "Backend and infrastructure",

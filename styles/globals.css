@@ -20,6 +20,7 @@
   --line: #c5c9e2;
   /* Red means one thing: an output that failed a check. */
   --reject: #ff6257;
+  --reject-text: #c8261d;
   --project: var(--ink);
   --on-project: var(--paper);
   --display: "Ginger", "Times New Roman", serif;

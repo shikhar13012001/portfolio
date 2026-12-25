@@ -4,6 +4,7 @@
 
 ## Projects
 
+- [Provebug](https://astralbuild.dev/works/provebug): Browser agents that test a web product, and have to prove every bug they report. AI testers find real bugs and bury them in wrong ones. Here, code repeats each report twice in a clean browser and a separate reviewer judges it. What survives comes with a Playwright test that fails until the bug is fixed.
 - [PostMortemEng](https://astralbuild.dev/works/postmortemeng): A team of AI agents that turns the story of an engineering failure into a narrated YouTube Short. Making one used to take 6 to 10 hours. The pipeline takes about 7 minutes, and a reviewer between every stage stops bad output before it turns into a broken video.
 - [ScheduRx](https://astralbuild.dev/works/schedurx): A clinic operating system for independent doctors in India: a staff dashboard, a booking site and a phone agent. Three separate apps share one API that owns the data. The phone agent has to ask that API for everything.
 - [Rampcut](https://astralbuild.dev/works/rampcut): A video editor in the browser for speed ramps. Draw a speed curve, and it retimes the footage to match. FFmpeg can’t follow a smooth curve, so Rampcut breaks it into many short constant-speed pieces. Footage never leaves the browser.
@@ -12,6 +13,7 @@
 ## How the checks work
 
 - JUnit test generator (American Express): An LLM writes unit tests for existing Java code. Checked by: The project build, the test run and JaCoCo coverage. On failure: The broken test goes back to be fixed and tried again.
+- Provebug (Personal project): AI testers report bugs in a web product. Checked by: Code repeats the steps twice in a clean browser, then a separate reviewer reads the facts. On failure: The report is marked as disputed or not repeated, and kept out of the proven list.
 - PostMortemEng (Personal project): Agents write the script, art direction and components for a video. Checked by: A QA reviewer that validates every handoff against a schema. On failure: It’s rejected before rendering. That happened 20 times in 7 test renders.
 - ScheduRx calling agent (Personal project): A voice agent handles patient phone calls. Checked by: An internal tools API that needs a bearer token. On failure: The agent can’t reach clinic data. It never talks to the database directly.
 

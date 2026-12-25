@@ -89,6 +89,48 @@
   max-width: 66ch;
 }
 
+/* Reports a visitor can open to see the verdict */
+.reports details {
+  border-top: 1.5px solid var(--ink);
+}
+.reports summary {
+  padding-block: 22px;
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.35;
+  cursor: pointer;
+}
+.reports summary:hover {
+  text-decoration: underline;
+}
+.reports summary::marker {
+  color: var(--ink);
+}
+.reports dl {
+  display: grid;
+  gap: 16px;
+  padding-bottom: 32px;
+}
+.reports dl > div {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+  gap: 2px clamp(28px, 6vw, 96px);
+}
+.reports dt {
+  color: var(--muted);
+}
+.reports dd {
+  max-width: 66ch;
+  overflow-wrap: anywhere;
+}
+.reports strong {
+  font-weight: 600;
+  color: var(--ink);
+}
+.reports strong[data-rejected="true"] {
+  color: var(--reject-text);
+}
+
 /* Flow diagram */
 .flow {
   display: flex;
@@ -153,6 +195,7 @@
   align-items: center;
   gap: 12px;
   margin-top: 24px;
+  max-width: 78ch;
   color: var(--muted);
 }
 .key i {
@@ -285,6 +328,7 @@
   .lead,
   .withVideos,
   .notes > div,
+  .reports dl > div,
   .demo {
     grid-template-columns: minmax(0, 1fr);
   }

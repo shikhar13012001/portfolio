@@ -76,7 +76,37 @@ export default function Project({ slug }) {
           </div>
         </header>
 
-        {project.videos ? (
+        {project.reports ? (
+          <section className={`wrap ${styles.block}`}>
+            <h2>{project.reportsTitle}</h2>
+            <div className={styles.reports}>
+              {project.reports.map((report) => (
+                <details key={report.claim}>
+                  <summary>{report.claim}</summary>
+                  <dl>
+                    <div>
+                      <dt>What code checked</dt>
+                      <dd>{report.checked}</dd>
+                    </div>
+                    <div>
+                      <dt>What the reviewer said</dt>
+                      <dd>{report.reviewer}</dd>
+                    </div>
+                    <div>
+                      <dt>Verdict</dt>
+                      <dd>
+                        <strong data-rejected={!report.proven}>
+                          {report.proven ? "Proven" : "Disputed, so not reported as a bug"}
+                        </strong>
+                      </dd>
+                    </div>
+                  </dl>
+                </details>
+              ))}
+            </div>
+            <p className={styles.key}>{project.reportsNote}</p>
+          </section>
+        ) : project.videos ? (
           <section className={`wrap ${styles.block} ${styles.withVideos}`}>
             <h2>{project.videosTitle}</h2>
             <div className={styles.videos}>
@@ -131,6 +161,7 @@ export default function Project({ slug }) {
                 ))}
               </tbody>
             </table>
+            {project.resultsNote ? <p className={styles.key}>{project.resultsNote}</p> : null}
           </section>
         ) : null}
 

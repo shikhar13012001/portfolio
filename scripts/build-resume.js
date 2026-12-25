@@ -33,7 +33,7 @@ const own = projects
       [link(`${SITE}/works/${p.slug}`, p.title), ...p.links.map((l) => link(l.href, l.href.replace(/^https:\/\/(www\.)?|\/$/g, "")))].join(", "),
       p.dates,
       "",
-      `<p>${p.line} ${p.summary} Built with ${p.stack.join(", ")}.</p>`
+      `<p>${p.resume || `${p.line} ${p.summary}`} Built with ${p.stack.join(", ")}.</p>`
     )
   )
   .join("");

@@ -17,6 +17,11 @@ module.exports = {
     { label: "View the code", href: "https://github.com/shikhar13012001/remotion-ollama-short-generator" },
   ],
   cover: { src: `${dir}/background.png`, width: 1672, height: 941, alt: "PostMortem poster cards about race conditions, outages and latency" },
+  preview: {
+    src: `${dir}/clips/preview.mp4`,
+    poster: `${dir}/clips/preview.jpg`,
+    label: "Silent preview of a Short about a cooling failure in AWS us-east-1",
+  },
   videosTitle: "Two finished Shorts",
   videos: [
     { src: `${dir}/clips/short-1.mp4`, poster: `${dir}/clips/short-1.jpg`, caption: "A cooling failure in AWS us-east-1, 25 seconds" },

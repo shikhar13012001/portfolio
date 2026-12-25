@@ -5,6 +5,8 @@ module.exports = {
   line: "A clinic operating system for independent doctors in India: a staff dashboard, a booking site and a phone agent.",
   summary:
     "Three separate apps share one API that owns the data. The phone agent has to ask that API for everything.",
+  resume:
+    "A clinic operating system for independent doctors in India. A staff dashboard, a booking site and a phone agent share one API that owns the data.",
   seoTitle: "ScheduRx: clinic software with a voice agent",
   seoDescription:
     "ScheduRx is a clinic operating system for independent doctors in India: a staff dashboard, booking site and voice agent on one shared API.",
