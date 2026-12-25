@@ -94,7 +94,15 @@ const Header = () => {
           alignItems: "center",
         }}
       >
-        <BsGithub size={30} /> <Drawer />
+        <a
+          href="https://github.com/shikhar13012001"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="GitHub profile"
+        >
+          <BsGithub size={30} />
+        </a>{" "}
+        <Drawer />
       </Grid>
     </Grid>
   );

@@ -140,7 +140,7 @@ a {
 .bg { 
   font-weight: 800;
   text-transform: uppercase;
-  background: url('https://themes10.win/wp-content/uploads/2022/07/macos-Monterey-Sock-Blue-Light-4K-Desktop-Wallpaper-1024x576.jpg') 0 0 / cover no-repeat;
+  background: linear-gradient(120deg, #7176eb, #de466c);
   color: #de466c;
   -webkit-background-clip: text;
 

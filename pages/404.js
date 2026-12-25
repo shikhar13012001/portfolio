@@ -1,9 +1,10 @@
 import { Container, Typography } from "@mui/material";
+import Link from "next/link";
 import Layout from "../Components/Layout";
 
 const NotFound = () => {
   return (
-    <Layout title="Page Not Found" path="/404">
+    <Layout title="Page Not Found" path="/404" noindex>
       <Container
         sx={{
           width: "100%",
@@ -17,7 +18,7 @@ const NotFound = () => {
         <Typography
           variant="h1"
           className="bg"
-          sx={{ fontSize: "450px !important" }}
+          sx={{ fontSize: "clamp(160px, 30vw, 450px) !important" }}
         >
           404
         </Typography>
@@ -28,6 +29,11 @@ const NotFound = () => {
         >
           The page you are looking for is not available
         </Typography>
+        <Link href="/">
+          <a className="SpaceFont" style={{ marginTop: 24 }}>
+            ← Back to home
+          </a>
+        </Link>
       </Container>
     </Layout>
   );

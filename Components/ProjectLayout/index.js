@@ -76,7 +76,7 @@ export default function ProjectItemLayout(props) {
           ref={imageRef}
           src={image}
           className={ProjectStyles.imageHover}
-          alt={name}
+          alt=""
           width={500}
           height={300}
           loading="lazy"

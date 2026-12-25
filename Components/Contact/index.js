@@ -38,7 +38,7 @@ const Contact = () => {
     >
       <a name="contact"></a>
       <Grid item xs={12} sm={12} md={7} lg={7} sx={{ pt: 10 }}>
-        <Image src={Flower} alt="flower" className={ContactStyles.rotate} />
+        <Image src={Flower} alt="" className={ContactStyles.rotate} />
         <Typography
           variant="h1"
           component="h2"

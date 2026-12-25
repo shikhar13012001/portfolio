@@ -12,11 +12,22 @@ const nextConfig = {
       "/works/louvre-meaux",
       "/works/prospero",
     ];
-    return legacy.map((source) => ({
-      source,
-      destination: "/",
-      permanent: true,
-    }));
+    return [
+      // The resume, GitHub profile and older listings still link to the
+      // original Vercel URL — forward it to the canonical domain so there is
+      // only one indexable copy of the site.
+      {
+        source: "/:path*",
+        has: [{ type: "host", value: "portfolio-bay-one-50.vercel.app" }],
+        destination: "https://astralbuild.dev/:path*",
+        permanent: true,
+      },
+      ...legacy.map((source) => ({
+        source,
+        destination: "/",
+        permanent: true,
+      })),
+    ];
   },
   headers: async () => {
     // MUI/Emotion inject <style> tags at runtime with no nonce wiring in this

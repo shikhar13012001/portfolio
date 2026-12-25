@@ -66,6 +66,7 @@ const About = () => {
           </Typography>
           <Typography
             variant="h2"
+            component="p"
             className={AboutStyles.Rtitle}
             fontSize={FontSizes.subHeading}
           >
@@ -93,7 +94,7 @@ const About = () => {
         >
           <Image
             src={ME}
-            alt="shikhar13012001"
+            alt="Shikhar Gupta"
             className={AboutStyles.AboutImageComponent}
           />
           <Marquee gradient={false} className={AboutStyles.Marquee}>

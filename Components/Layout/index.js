@@ -12,6 +12,7 @@ const Layout = ({
   imageWidth,
   imageHeight,
   jsonLd,
+  noindex = false,
 }) => {
   const variants = {
     hidden: { opacity: 0, x: -200, y: 0 },
@@ -42,7 +43,8 @@ const Layout = ({
       <NextSeo
         title={pageTitle}
         description={metaDescription}
-        canonical={canonical}
+        canonical={noindex ? undefined : canonical}
+        noindex={noindex}
         openGraph={{
           url: canonical,
           title: title ? `${title} | ${SITE.name}` : SITE.defaultTitle,

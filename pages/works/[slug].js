@@ -150,9 +150,7 @@ const Project = ({ slug }) => {
       title={title}
       description={metaDescription}
       path={`/works/${slug}`}
-      image={projectImageUrl}
-      imageWidth={background.width}
-      imageHeight={background.height}
+      image={`${SITE.url}/og/${slug}.jpg`}
       jsonLd={[creativeWorkJsonLd, breadcrumbJsonLd]}
     >
       <Container className={WorkStyles.FullSize} id="GScroll">

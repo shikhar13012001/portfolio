@@ -165,14 +165,14 @@ const Tools = () => {
                 >
                   <Image
                     src={item.icon}
-                    alt={item.name}
+                    alt=""
                     width={isMobile ? 130 : 100}
                     height={isMobile ? 130 : 100}
                   />
                 </Box>
               </Grid>
               <Grid item xs={3} sx={{ width: "100%", mr: 1 }}>
-                <Typography variant="h2" className="GrayColor">
+                <Typography variant="h2" component="p" className="GrayColor">
                   {key+1<10?`0${key + 1}`:`${key + 1}`}
                 </Typography>
               </Grid>

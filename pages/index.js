@@ -18,7 +18,7 @@ const personJsonLd = {
   "@type": "Person",
   name: SITE.name,
   url: `${SITE.url}/`,
-  image: `${SITE.url}${SITE.ogImage}`,
+  image: `${SITE.url}${SITE.profileImage}`,
   email: SITE.email,
   jobTitle: "Software Engineer",
   worksFor: {
