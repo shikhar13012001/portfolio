@@ -241,6 +241,11 @@
   margin-top: 10px;
   color: var(--text);
 }
+.job header .jobStack {
+  max-width: 34ch;
+  margin-top: 14px;
+  color: var(--text);
+}
 .job header a {
   display: inline-block;
   margin-top: 12px;

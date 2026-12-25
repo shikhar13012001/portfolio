@@ -136,6 +136,7 @@ export default function Home() {
               <p>{job.role}</p>
               <p>{job.dates}</p>
               <p>{job.place}</p>
+              <p className={styles.jobStack}>{job.stack.join(", ")}</p>
               {job.project ? (
                 <Link href={`/works/${job.project}`}>More about {job.company}</Link>
               ) : null}

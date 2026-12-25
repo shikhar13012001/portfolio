@@ -25,7 +25,7 @@ const jobs = profile.experience
     (j) =>
       `### ${j.company}: ${j.role}\n${j.dates}, ${j.place}\n\n${j.points
         .map((p) => `- **${p.name}.** ${p.text}`)
-        .join("\n")}`
+        .join("\n")}\n\nBuilt with ${j.stack.join(", ")}.`
   )
   .join("\n\n");
 const background = profile.background
