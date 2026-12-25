@@ -5,6 +5,8 @@ module.exports = {
   line: "A video editor in the browser for speed ramps. Draw a speed curve, and it retimes the footage to match.",
   summary:
     "FFmpeg can’t follow a smooth curve, so Rampcut breaks it into many short constant-speed pieces. Footage never leaves the browser.",
+  resume:
+    "A video editor in the browser for speed ramps. FFmpeg can’t follow a smooth curve, so Rampcut breaks it into many short constant-speed pieces.",
   seoTitle: "Rampcut: speed-ramp video editor",
   seoDescription:
     "Rampcut (formerly Rampify) is a speed-ramp video editor that runs in the browser. Draw a speed curve and export an MP4 with FFmpeg.wasm, with no upload.",

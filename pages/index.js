@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import Clip from "../Components/Clip";
+import LogoStrip from "../Components/LogoStrip";
 import Gate from "../Components/Gate";
 import Layout from "../Components/Layout";
 import profile from "../data/profile";
@@ -37,8 +38,8 @@ const jsonLd = [
 const colours = (project) => ({ "--project": project.color, "--on-project": project.onColor });
 
 export default function Home() {
-  const [feature, ...rest] = projects;
-  const pair = rest.slice(0, 2);
+  const features = projects.slice(0, 2);
+  const pair = projects.slice(2, 4);
   return (
     <Layout jsonLd={jsonLd}>
       <div className={`wrap ${styles.hero}`}>
@@ -59,7 +60,7 @@ export default function Home() {
       <Gate />
 
       <section className={`wrap ${styles.section}`}>
-        <h2>The same idea in three systems</h2>
+        <h2>The same idea in four systems</h2>
         <table className={styles.checks}>
           <thead>
             <tr>
@@ -89,23 +90,25 @@ export default function Home() {
         <div className="wrap">
           <h2 className={styles.workTitle}>Things I’ve built on my own</h2>
         </div>
-        <article className={styles.block} style={colours(feature)}>
-          <div className={`wrap ${styles.feature}`}>
-            <div>
-              <h3>
-                <Link href={`/works/${feature.slug}`}>{feature.title}</Link>
-              </h3>
-              <p className={styles.line}>{feature.line}</p>
-              <p className={styles.more}>{feature.summary}</p>
-              <Link href={`/works/${feature.slug}`} className="button">How {feature.title} works</Link>
+        {features.map((feature) => (
+          <article className={styles.block} style={colours(feature)} key={feature.slug}>
+            <div className={`wrap ${styles.feature}`}>
+              <div>
+                <h3>
+                  <Link href={`/works/${feature.slug}`}>{feature.title}</Link>
+                </h3>
+                <p className={styles.line}>{feature.line}</p>
+                <p className={styles.more}>{feature.summary}</p>
+                <Link href={`/works/${feature.slug}`} className="button">How {feature.title} works</Link>
+              </div>
+              {feature.preview ? (
+                <Clip {...feature.preview} />
+              ) : (
+                <Image {...feature.cover} alt={feature.cover.alt} sizes="(max-width: 800px) 90vw, 560px" />
+              )}
             </div>
-            <Clip
-              src="/works/postmortemeng/clips/preview.mp4"
-              poster="/works/postmortemeng/clips/preview.jpg"
-              label="Silent preview of a Short about a cooling failure in AWS us-east-1"
-            />
-          </div>
-        </article>
+          </article>
+        ))}
         <div className={styles.pair}>
           {pair.map((project) => (
             <article className={styles.block} style={colours(project)} key={project.slug}>
@@ -134,6 +137,7 @@ export default function Home() {
               <p>{job.role}</p>
               <p>{job.dates}</p>
               <p>{job.place}</p>
+              <p className={styles.jobStack}>{job.stack.join(", ")}</p>
               {job.project ? (
                 <Link href={`/works/${job.project}`}>More about {job.company}</Link>
               ) : null}
@@ -150,9 +154,12 @@ export default function Home() {
         ))}
       </section>
 
-      <section className={`wrap ${styles.section}`}>
-        <h2>Tools and background</h2>
-        <dl className={styles.facts}>
+      <section className={styles.section}>
+        <div className="wrap">
+          <h2>Skills and tools</h2>
+        </div>
+        <LogoStrip />
+        <dl className={`wrap ${styles.facts}`}>
           {profile.background.map((fact) => (
             <div key={fact.name}>
               <dt>{fact.name}</dt>

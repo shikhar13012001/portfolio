@@ -28,6 +28,13 @@ October 2022 to June 2024, Remote
 
 ## Projects
 
+### Provebug
+Creator and engineer, 2026 to present. https://astralbuild.dev/works/provebug
+
+Browser agents that test a web product, and have to prove every bug they report. AI testers find real bugs and bury them in wrong ones. Here, code repeats each report twice in a clean browser and a separate reviewer judges it. What survives comes with a Playwright test that fails until the bug is fixed.
+
+Built with TypeScript, Model Context Protocol, Puppeteer, Playwright, Next.js, Postgres, Zod.
+
 ### PostMortemEng
 Solo creator and engineer, 2025 to present. https://astralbuild.dev/works/postmortemeng
 
@@ -52,7 +59,7 @@ Built with React, Zustand, HTML Canvas, FFmpeg.wasm, RIFE, Whisper.
 ## Tools and background
 
 - **Languages:** Java, Python, TypeScript, JavaScript, C++, Kotlin
-- **AI and data:** RAG, tool calling, Vercel AI SDK, LangChain, Azure OpenAI, Claude, Ollama, Whisper, LightGBM, Typesense
+- **AI and data:** RAG, tool calling, MCP, Vercel AI SDK, LangChain, Azure OpenAI, Claude, Ollama, Whisper, LightGBM, Typesense
 - **Backend and infrastructure:** Spring Boot, Node.js, Express, Flask, PostgreSQL, Redis, Docker, Kubernetes, GitHub Actions, OpenTelemetry, Twilio
 - **Product:** Next.js, React, Remotion, FFmpeg, Canvas, terminal apps with Ink
 - **Education:** Integrated Master’s (dual degree) in Information Technology, IIIT Gwalior, 2020 to 2025

@@ -13,6 +13,13 @@ module.exports = {
       failure: "The broken test goes back to be fixed and tried again",
     },
     {
+      system: "Provebug",
+      context: "Personal project",
+      generates: "AI testers report bugs in a web product",
+      checks: "Code repeats the steps twice in a clean browser, then a separate reviewer reads the facts",
+      failure: "The report is marked as disputed or not repeated, and kept out of the proven list",
+    },
+    {
       system: "PostMortemEng",
       context: "Personal project",
       generates: "Agents write the script, art direction and components for a video",
@@ -33,22 +40,23 @@ module.exports = {
       role: "Software Engineer, Automation & Tools",
       place: "Bengaluru, India",
       dates: "January 2025 to present",
+      stack: ["TypeScript", "Java", "Python", "VS Code API", "JaCoCo", "LightGBM", "Flask", "Octokit", "OpenTelemetry"],
       points: [
         {
-          name: "JUnit test generator",
-          text: "A VS Code extension that writes JUnit tests for Java codebases on its own, using LLMs, AST parsing and a build, validate and fix loop. With JaCoCo coverage analysis and automated retries, it cut test-creation time by about 20%.",
+          name: "Autonomous JUnit generation",
+          text: "Built a VS Code extension that generates JUnit tests for Java codebases, combining AST parsing with LLMs. A build, validate and fix loop with JaCoCo coverage analysis and automated retries repairs broken tests. Cut test-creation time by about 20%.",
         },
         {
-          name: "Skills-PM",
-          text: "A terminal package manager for the internal Claude skills ecosystem, built with TypeScript, Ink and Octokit. It federates several registries and uses a lock file, so 12+ teams can find and install 15,000+ skills without cloning the same repositories again.",
+          name: "Skills-PM, a package manager for Claude skills",
+          text: "Designed and built a terminal package manager in TypeScript, Ink and Octokit, with multi-registry federation, lock-file management and GitHub API integration. 12+ teams can find and install 15,000+ skills without redundant clones.",
         },
         {
           name: "Record linkage for France bill payments",
-          text: "An 8-stage adjudication pipeline that pairs Fellegi-Sunter probabilistic scoring with a calibrated LightGBM classifier over 25 name-comparison features, served through a Flask REST API.",
+          text: "Designed an 8-stage adjudication pipeline that pairs Fellegi-Sunter probabilistic scoring with a calibrated LightGBM classifier over a 25-feature name-comparison vector, served through a Flask REST API. It ran in shadow mode against live production traffic and cut chargeback cases by 12%.",
         },
         {
-          name: "Automation around the codebase",
-          text: "Pull request review agents on OpenCode, a pipeline that turns Confluence pages into videos with Remotion and Claude, and OpenTelemetry, Dependabot and secrets-scanning work across services.",
+          name: "Review agents and observability",
+          text: "Built pull request review agents on OpenCode and a Confluence-to-video documentation pipeline on Remotion and Claude. Worked on OpenTelemetry instrumentation, Dependabot upgrades and EarlyBird secrets scanning across services.",
         },
       ],
     },
@@ -57,14 +65,15 @@ module.exports = {
       role: "Software Engineering Intern",
       place: "Remote",
       dates: "June to July 2024",
+      stack: ["Java", "Spring Boot", "Azure OpenAI", "RAG", "iOS", "Alamofire"],
       points: [
         {
-          name: "Document assistant",
-          text: "The backend for a RAG agent over large, sensitive documents, built with Spring Boot and Azure OpenAI. It improved processing accuracy by about 30%.",
+          name: "RAG backend for sensitive documents",
+          text: "Developed the Spring Boot MVC backend of a conversational RAG agent over large, sensitive documents, using Azure OpenAI and prompt advisors. Improved processing accuracy by about 30%.",
         },
         {
-          name: "Parallel embedding",
-          text: "A framework that creates embeddings in parallel batches and cut document indexing time by about 80%. I also built a prototype iOS app on top of the backend.",
+          name: "Parallel embedding framework",
+          text: "Designed and implemented a parallel processing framework for batch embedding creation, cutting document indexing time by about 80%. Also built a prototype iOS client, connected to the backend through Alamofire.",
         },
       ],
     },
@@ -74,14 +83,15 @@ module.exports = {
       place: "Remote",
       dates: "October 2022 to June 2024",
       project: "futurepedia",
+      stack: ["Next.js", "Sanity", "Typesense", "Upstash Redis", "Vercel"],
       points: [
         {
-          name: "Search and scale",
-          text: "Took a Next.js and Sanity platform to 200,000+ users, and led the move to Typesense vector search, which improved search precision by about 60%.",
+          name: "Vector search and scale",
+          text: "Scaled a Next.js and Sanity CMS platform on Vercel to 200,000+ users, and led the integration of Typesense vector search, which improved search precision by about 60%.",
         },
         {
-          name: "Cost and speed",
-          text: "Serverless caching and lazy-loaded embeds cut operating costs by about 19%, raised the Lighthouse score by about 20 points and improved conversions by about 15%.",
+          name: "Serverless caching and page performance",
+          text: "Added serverless caching with Upstash Redis and custom lazy-loaded YouTube embeds. Cut operating costs by about 19%, raised the Lighthouse score by about 20 points and improved conversions by about 15%.",
         },
       ],
     },
@@ -111,14 +121,25 @@ module.exports = {
   background: [
     { name: "Languages", text: "Java, Python, TypeScript, JavaScript, C++, Kotlin" },
     {
-      name: "AI and data",
-      text: "RAG, tool calling, Vercel AI SDK, LangChain, Azure OpenAI, Claude, Ollama, Whisper, LightGBM, Typesense",
+      name: "AI agents and LLMs",
+      text: "RAG, tool calling, MCP, Claude, Azure OpenAI, Ollama, LangChain, Vercel AI SDK, LiveKit, Whisper",
     },
     {
-      name: "Backend and infrastructure",
-      text: "Spring Boot, Node.js, Express, Flask, PostgreSQL, Redis, Docker, Kubernetes, GitHub Actions, OpenTelemetry, Twilio",
+      name: "Machine learning and search",
+      text: "LightGBM, probabilistic record linkage, embeddings, Typesense, Pinecone",
     },
-    { name: "Product", text: "Next.js, React, Remotion, FFmpeg, Canvas, terminal apps with Ink" },
+    {
+      name: "Backend and data",
+      text: "Spring Boot, Node.js, Express, Flask, PostgreSQL, MongoDB, Redis, Firebase, Twilio",
+    },
+    {
+      name: "Infrastructure and testing",
+      text: "Docker, Kubernetes, GitHub Actions, OpenTelemetry, Vercel, Playwright, Puppeteer, JUnit, JaCoCo",
+    },
+    {
+      name: "Frontend and media",
+      text: "Next.js, React, Sanity, Remotion, FFmpeg, Canvas, terminal apps with Ink",
+    },
     {
       name: "Education",
       text: "Integrated Master’s (dual degree) in Information Technology, IIIT Gwalior, 2020 to 2025",

@@ -3,7 +3,7 @@
 const fs = require("fs");
 const path = require("path");
 const { chromium } = require("playwright");
-const profile = require("../data/profile");
+const profile = { ...require("../data/profile"), ...require("../data/resume") };
 const projects = require("../data/projects");
 
 const root = path.join(__dirname, "../public");
@@ -33,7 +33,7 @@ const own = projects
       [link(`${SITE}/works/${p.slug}`, p.title), ...p.links.map((l) => link(l.href, l.href.replace(/^https:\/\/(www\.)?|\/$/g, "")))].join(", "),
       p.dates,
       "",
-      `<p>${p.line} ${p.summary} Built with ${p.stack.join(", ")}.</p>`
+      `<p>${p.resume || `${p.line} ${p.summary}`} Built with ${p.stack.join(", ")}.</p>`
     )
   )
   .join("");

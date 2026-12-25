@@ -1,0 +1,26 @@
+// The homepage logo strip. Each id is a symbol in public/logos.svg.
+// Tools without a free logo in Simple Icons are only in the text list.
+module.exports = [
+  { id: "openjdk", name: "Java" },
+  { id: "python", name: "Python" },
+  { id: "typescript", name: "TypeScript" },
+  { id: "kotlin", name: "Kotlin" },
+  { id: "springboot", name: "Spring Boot" },
+  { id: "nodedotjs", name: "Node.js" },
+  { id: "react", name: "React" },
+  { id: "nextdotjs", name: "Next.js" },
+  { id: "claude", name: "Claude" },
+  { id: "modelcontextprotocol", name: "MCP" },
+  { id: "langchain", name: "LangChain" },
+  { id: "ollama", name: "Ollama" },
+  { id: "flask", name: "Flask" },
+  { id: "postgresql", name: "PostgreSQL" },
+  { id: "redis", name: "Redis" },
+  { id: "docker", name: "Docker" },
+  { id: "kubernetes", name: "Kubernetes" },
+  { id: "githubactions", name: "GitHub Actions" },
+  { id: "opentelemetry", name: "OpenTelemetry" },
+  { id: "ffmpeg", name: "FFmpeg" },
+  { id: "puppeteer", name: "Puppeteer" },
+  { id: "vercel", name: "Vercel" },
+];

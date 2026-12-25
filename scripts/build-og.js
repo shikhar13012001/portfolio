@@ -32,11 +32,17 @@ const home = `${base}<body style="background:#eceef6;color:#1f1cb0;flex-directio
   )
   .join("")}<rect x="596" y="14" width="7" height="122" fill="#eceef6"/></svg></body>`;
 
+// Right half of a card: a video still, a `share` image shown from its top, or the cover.
+const art = (p) => {
+  const file = p.videos ? p.videos[0].poster : p.share || p.cover.src;
+  const position = p.videos ? "center" : p.share ? "top" : "80% center";
+  return `url(${uri(file, /jpg$/.test(file) ? "image/jpeg" : "image/png")}) ${position}/cover`;
+};
 const card = (p) => `${base}<body style="background:${p.color};color:${p.onColor}">
 <div style="width:${p.videos ? 740 : 600}px;padding:62px 40px 54px 64px;display:flex;flex-direction:column">
 <h1 style="font-size:${p.title.length > 10 ? 100 : 92}px">${p.title}</h1><p style="margin-top:30px">${p.line}</p>
 <p style="margin-top:auto;font-size:26px">Shikhar Gupta, astralbuild.dev</p></div>
-<div style="flex:1;background:url(${uri(p.videos ? p.videos[0].poster : p.cover.src, /jpg$/.test(p.videos ? p.videos[0].poster : p.cover.src) ? "image/jpeg" : "image/png")}) ${p.videos ? "center" : "80% center"}/cover"></div></body>`;
+<div style="flex:1;background:${art(p)}"></div></body>`;
 
 (async () => {
   const browser = await chromium.launch();

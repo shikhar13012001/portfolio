@@ -20,10 +20,11 @@ Defined in `styles/globals.css`. Never hard-code a colour in a component.
 ## Do not add
 - Glows, gradients, glass, blobs, drop shadows, particle backgrounds.
 - Small labels above headings, all-caps labels, 01/02/03 markers, arrows after link text,
-  strings joined with middle dots, monospace labels, icon or logo grids.
+  strings joined with middle dots, monospace labels, icon or logo grids. The one-ink logo strip above the skills is the exception.
 - One coloured or italic word inside a headline.
 - Custom cursors, scroll-jacking, marquees, fade-up entrances.
-- A second decorative animation. The gate on the homepage is the only one.
+- A third moving thing. The gate and the logo strip are the only two. Shikhar asked for the strip:
+  keep it in one ink, slow, pausable, and still under reduced motion.
 
 ## Copy
 - Say what the thing does and what happened. Plain verbs, sentence case, no slogans.
