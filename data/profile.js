@@ -52,7 +52,7 @@ module.exports = {
         },
         {
           name: "Record linkage for France bill payments",
-          text: "Designed an 8-stage adjudication pipeline that pairs Fellegi-Sunter probabilistic scoring with a calibrated LightGBM classifier over a 25-feature name-comparison vector, served through a Flask REST API.",
+          text: "Designed an 8-stage adjudication pipeline that pairs Fellegi-Sunter probabilistic scoring with a calibrated LightGBM classifier over a 25-feature name-comparison vector, served through a Flask REST API. It ran in shadow mode against live production traffic and cut chargeback cases by 12%.",
         },
         {
           name: "Review agents and observability",
