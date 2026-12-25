@@ -30,8 +30,8 @@ const nextConfig = {
     ];
   },
   headers: async () => {
-    // MUI/Emotion inject <style> tags at runtime with no nonce wiring in this
-    // app, so style-src needs 'unsafe-inline'. script-src/connect-src allow
+    // next/image and the per-project colours use inline style attributes, so
+    // style-src needs 'unsafe-inline'. script-src/connect-src allow
     // Vercel Speed Insights' known script + beacon hosts. form-action is
     // scoped to 'self' plus getform.io, which is where the contact form
     // actually posts (a plain HTML form submit, not fetch/XHR).

@@ -1,384 +1,191 @@
-import {
-  Box,
-  Chip,
-  Container,
-  Divider,
-  Grid,
-  Stack,
-  Typography,
-  useMediaQuery,
-} from "@mui/material";
+import dynamic from "next/dynamic";
 import Image from "next/image";
 import Link from "next/link";
-import React from "react";
-import { FaGithub } from "react-icons/fa";
-import { RiExternalLinkLine } from "react-icons/ri";
+import Flow from "../../Components/Flow";
 import Layout from "../../Components/Layout";
-import ProjectLinks from "../../Components/ProjectLinks";
+import projects from "../../data/projects";
 import { SITE } from "../../lib/site-config";
-import { FontSizes } from "../../fonts";
-import WorkStyles from "../../styles/Works.module.css";
+import styles from "../../styles/Case.module.css";
 
-import { ProjectDetails as Schedurx } from "../../data/projects/schedurx";
-import { ProjectDetails as PostMortemEng } from "../../data/projects/postmortemeng";
-import { ProjectDetails as Rampify } from "../../data/projects/rampify";
-import { ProjectDetails as Futurepedia } from "../../data/projects/futurepedia";
+const RampDemo = dynamic(() => import("../../Components/RampDemo"));
 
-// Images are statically imported inside each project data file. Next.js
-// strips any top-level import that is only referenced inside
-// getStaticProps out of the client bundle, so this map must also be read
-// directly in the component body below — otherwise webpack only processes
-// these images in the server compilation and never emits them to the
-// client-servable _next/static/media output, and every image 404s.
-const projectDetails = {
-  schedurx: Schedurx,
-  postmortemeng: PostMortemEng,
-  rampify: Rampify,
-  futurepedia: Futurepedia,
-};
+export default function Project({ slug }) {
+  const index = projects.findIndex((p) => p.slug === slug);
+  const project = projects[index];
+  const next = projects[(index + 1) % projects.length];
+  const url = `${SITE.url}/works/${slug}`;
+  const wide = project.gallery[0].width > project.gallery[0].height;
 
-const sectionDividerSx = {
-  width: "100%",
-  height: 3,
-  mb: 3,
-  backgroundColor: "#1e2435!important",
-  display: "flex",
-};
-
-const ProjectVisitLink = ({ liveUrl, githubUrl }) => {
-  if (liveUrl && githubUrl) {
-    return <ProjectLinks websiteUrl={liveUrl} githubUrl={githubUrl} />;
-  }
-  if (liveUrl) {
-    return (
-      <Link href={liveUrl}>
-        <a target="_blank" rel="noopener noreferrer">
-          <Typography
-            component="span"
-            variant="subtitle1"
-            fontSize={FontSizes.para}
-            className="SpaceFont"
-          >
-            Visit Site <RiExternalLinkLine />
-          </Typography>
-        </a>
-      </Link>
-    );
-  }
-  if (githubUrl) {
-    return (
-      <Link href={githubUrl}>
-        <a target="_blank" rel="noopener noreferrer">
-          <Typography
-            component="span"
-            variant="subtitle1"
-            fontSize={FontSizes.para}
-            className="SpaceFont"
-          >
-            View on GitHub <FaGithub />
-          </Typography>
-        </a>
-      </Link>
-    );
-  }
-  return (
-    <Typography
-      variant="subtitle1"
-      fontSize={FontSizes.para}
-      className="SpaceFont GrayColor"
-    >
-      Private project — details on request
-    </Typography>
-  );
-};
-
-const Project = ({ slug }) => {
-  const project = projectDetails[slug];
-  const {
-    title,
-    description,
-    seoDescription,
-    role,
-    techStack,
-    architecture,
-    impact,
-    stack,
-    Mood,
-    screenshots,
-    videos,
-    liveUrl,
-    githubUrl,
-    background,
-    startDate,
-    endDate,
-  } = project;
-  const isMobile = useMediaQuery("(max-width:600px)");
-  const metaDescription = seoDescription || description;
-  const projectImageUrl = `${SITE.url}${background.src}`;
-
-  const creativeWorkJsonLd = {
-    "@context": "https://schema.org",
-    "@type": "CreativeWork",
-    name: title,
-    description: metaDescription,
-    url: `${SITE.url}/works/${slug}`,
-    image: projectImageUrl,
-    keywords: stack.join(", "),
-    author: {
-      "@type": "Person",
-      name: SITE.name,
-      url: `${SITE.url}/`,
+  const jsonLd = [
+    {
+      "@context": "https://schema.org",
+      "@type": "CreativeWork",
+      name: project.title,
+      description: project.seoDescription,
+      url,
+      image: `${SITE.url}/og/${slug}.jpg`,
+      keywords: project.stack.join(", "),
+      author: { "@type": "Person", name: SITE.name, url: `${SITE.url}/` },
     },
-  };
-
-  const breadcrumbJsonLd = {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    itemListElement: [
-      { "@type": "ListItem", position: 1, name: "Home", item: `${SITE.url}/` },
-      {
-        "@type": "ListItem",
-        position: 2,
-        name: title,
-        item: `${SITE.url}/works/${slug}`,
-      },
-    ],
-  };
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Home", item: `${SITE.url}/` },
+        { "@type": "ListItem", position: 2, name: project.title, item: url },
+      ],
+    },
+  ];
 
   return (
     <Layout
-      title={title}
-      description={metaDescription}
+      title={project.seoTitle}
+      description={project.seoDescription}
       path={`/works/${slug}`}
-      image={`${SITE.url}/og/${slug}.jpg`}
-      jsonLd={[creativeWorkJsonLd, breadcrumbJsonLd]}
+      card={slug}
+      jsonLd={jsonLd}
     >
-      <Container className={WorkStyles.FullSize} id="GScroll">
-        <Link href="/">
-          <a className="SpaceFont" style={{ display: "inline-block", marginBottom: 16 }}>
-            ← Back to home
-          </a>
-        </Link>
-        <Box sx={{ mb: 3 }}>
-          <Box
-            className={WorkStyles.backgroundProject}
-            sx={{ position: "relative" }}
-          >
-            <Image
-              src={background}
-              alt={`${title} cover`}
-              layout="fill"
-              objectFit="cover"
-              priority
-              placeholder="blur"
-            />
-            <Typography variant="h1" sx={{ position: "relative", zIndex: 1 }}>
-              {title}
-            </Typography>
-          </Box>
-        </Box>
-        <Container disableGutters={true} className={WorkStyles.description}>
-          <Grid container columns={12}>
-            <Grid item xs={12} sm={12} md={8} lg={8}>
-              <Typography variant="h4" fontSize={FontSizes.subHeading}>
-                {title}
-              </Typography>
-              <Typography
-                variant="subtitle1"
-                fontSize={FontSizes.ProjectDescription}
-                className={`SpaceFont GrayColor ${WorkStyles.ProjectDescrption}`}
-              >
-                {description}
-              </Typography>
-              <ProjectVisitLink liveUrl={liveUrl} githubUrl={githubUrl} />
-            </Grid>
-            <Grid
-              item
-              xs={12}
-              sm={12}
-              md={4}
-              lg={4}
-              sx={{ mb: isMobile ? 10 : 0 }}
-            >
-              <Typography variant="h4" sx={{ mt: 4 }}>
-                Date
-              </Typography>
-              <Typography
-                variant="subtitle1"
-                component={"div"}
-                fontSize={FontSizes.para}
-                className={`SpaceFont GrayColor`}
-              >
-                {startDate} — {endDate}
-              </Typography>
-              <Typography variant="h4" sx={{ mt: 4 }}>
-                Role
-              </Typography>
-              <Typography
-                variant="subtitle1"
-                component={"div"}
-                fontSize={FontSizes.para}
-                className={`SpaceFont GrayColor`}
-              >
-                {role}
-              </Typography>
-              <Typography variant="h4" sx={{ mt: 4 }}>
-                Techs
-              </Typography>
-              <Typography
-                variant="subtitle1"
-                component={"div"}
-                fontSize={FontSizes.para}
-                className={`SpaceFont GrayColor`}
-              >
-                {techStack}
-              </Typography>
-            </Grid>
-          </Grid>
-        </Container>
-        <Container disableGutters={true} className={WorkStyles.description}>
-          <Grid container columns={12}>
-            <Grid item xs={12} sm={12} md={8} lg={8}>
-              <Typography variant="h3" sx={{ mb: 6 }}>
-                Architecture &amp; Approach
-              </Typography>
-              <Typography
-                variant="subtitle1"
-                fontSize={FontSizes.ProjectDescription}
-                className={`GrayColor SpaceFont  ${WorkStyles.ProjectDescrption}`}
-              >
-                {architecture}
-              </Typography>
-            </Grid>
-
-            <Grid item xs={12} sm={12} md={6} lg={6}>
-              <Typography
-                variant="h5"
-                className="SpaceFont"
-                sx={{ opacity: 0.7, mt: 3, mb: 3 }}
-              >
-                Key Result
-              </Typography>
-              <Typography variant="h4" className="SpaceFont">
-                {impact}
-              </Typography>
-            </Grid>
-            <Grid item xs={12} sm={12} md={6} lg={6}>
-              <Typography
-                variant="h5"
-                className="SpaceFont"
-                sx={{ mt: 3, mb: 3 }}
-              >
-                Tech Stack
-              </Typography>
-
-              <Stack direction="row" flexWrap="wrap" gap={1.5}>
-                {stack.map((tech) => (
-                  <Chip
-                    key={tech}
-                    label={tech}
-                    className="SpaceFont"
-                    sx={{
-                      bgcolor: "#14192A",
-                      color: "white",
-                      border: "1px solid #1e2435",
-                    }}
-                  />
-                ))}
-              </Stack>
-            </Grid>
-          </Grid>
-        </Container>
-        <Box
-          className={`${WorkStyles.MoodBoard}`}
-          sx={{ position: "relative" }}
-        >
-          <Image
-            src={Mood}
-            alt={`${title} moodboard`}
-            layout="fill"
-            objectFit="cover"
-            placeholder="blur"
-          />
-        </Box>
-        <Box className={WorkStyles.FullSize} sx={{ mt: 20 }}>
-          <Container disableGutters={true}>
-            <Typography
-              variant="h2"
-              fontSize={FontSizes.Heading}
-              sx={{ mb: 7 }}
-            >
-              {title}
-            </Typography>
-
-            <Typography
-              variant="h4"
-              fontSize={FontSizes.para}
-              className="SpaceFont"
-              sx={{ mb: 7, textAlign: "center" }}
-            >
-              Screenshots
-            </Typography>
-            <Divider sx={sectionDividerSx} />
-            <Box className={WorkStyles.MasonryGrid}>
-              {screenshots.map((shot, index) => (
-                <Box key={index} className={WorkStyles.MasonryItem}>
-                  <Image
-                    src={shot}
-                    alt={`${title} screenshot-${index}`}
-                    layout="responsive"
-                  />
-                </Box>
+      <article style={{ "--project": project.color, "--on-project": project.onColor }}>
+        <header className={styles.top}>
+          <div className="wrap">
+            <h1>{project.title}</h1>
+            <div className={styles.lead}>
+              <div>
+                <p>{project.line}</p>
+                <p>{project.summary}</p>
+              </div>
+              <div>
+                <p style={{ font: "inherit" }}>{project.role}</p>
+                <p style={{ margin: 0 }}>{project.dates}</p>
+              </div>
+            </div>
+            <div className={styles.actions}>
+              {project.links.map((link) => (
+                <a className="button" href={link.href} key={link.href}>
+                  {link.label}
+                </a>
               ))}
-            </Box>
+            </div>
+          </div>
+        </header>
 
-            {videos && videos.length > 0 && (
-              <>
-                <Typography
-                  variant="h4"
-                  fontSize={FontSizes.para}
-                  className="SpaceFont"
-                  sx={{ mt: 12, mb: 7, textAlign: "center" }}
-                >
-                  Videos
-                </Typography>
-                <Divider sx={sectionDividerSx} />
-                <Box className={WorkStyles.MasonryGrid}>
-                  {videos.map((videoSrc, index) => (
-                    <Box key={index} className={WorkStyles.MasonryItem}>
-                      <video
-                        src={videoSrc}
-                        controls
-                        playsInline
-                        preload="metadata"
-                        style={{ width: "100%", display: "block" }}
-                      />
-                    </Box>
+        {project.videos ? (
+          <section className={`wrap ${styles.block} ${styles.withVideos}`}>
+            <h2>{project.videosTitle}</h2>
+            <div className={styles.videos}>
+              {project.videos.map((video) => (
+                <figure key={video.src}>
+                  <video
+                    src={video.src}
+                    poster={video.poster}
+                    controls
+                    playsInline
+                    preload="none"
+                    width={720}
+                    height={1280}
+                    aria-label={video.caption}
+                  />
+                  <figcaption>{video.caption}</figcaption>
+                </figure>
+              ))}
+            </div>
+          </section>
+        ) : project.demo ? (
+          <section className={`wrap ${styles.block}`}>
+            <h2>Try the maths</h2>
+            <RampDemo />
+          </section>
+        ) : (
+          <div className={`wrap ${styles.media} ${styles.cover}`}>
+            <Image {...project.cover} alt={project.cover.alt} layout="responsive" sizes="(max-width: 1328px) 92vw, 1200px" priority />
+          </div>
+        )}
+
+        {project.results ? (
+          <section className={`wrap ${styles.block}`}>
+            <h2>What changed</h2>
+            <table className={styles.table}>
+              <thead>
+                <tr>
+                  {(project.resultsColumns || ["Measure", "Before", "After"]).map((c) => (
+                    <th scope="col" key={c}>
+                      {c}
+                    </th>
                   ))}
-                </Box>
-              </>
-            )}
-          </Container>
-        </Box>
-      </Container>
+                </tr>
+              </thead>
+              <tbody>
+                {project.results.map((row) => (
+                  <tr key={row.measure + row.before}>
+                    <th scope="row">{row.measure}</th>
+                    <td>{row.before}</td>
+                    <td>{row.after}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </section>
+        ) : null}
+
+        {project.flow ? (
+          <section className={`wrap ${styles.block}`}>
+            <h2>How it works</h2>
+            <Flow columns={project.flow.columns} gates={project.flow.gates} note={project.flow.key} />
+          </section>
+        ) : null}
+
+        {project.notes ? (
+          <section className={`wrap ${styles.block}`}>
+            <h2>{project.notesTitle}</h2>
+            <div className={styles.notes}>
+              {project.notes.map((note) => (
+                <div key={note.title}>
+                  <h3>{note.title}</h3>
+                  <p>{note.text}</p>
+                </div>
+              ))}
+            </div>
+          </section>
+        ) : null}
+
+        <section className={`wrap ${styles.block}`}>
+          <h2>What it looks like</h2>
+          <div className={styles.gallery} data-wide={wide}>
+            {project.gallery.map((shot) => (
+              <div key={shot.src}>
+                <Image
+                  {...shot}
+                  alt={shot.alt}
+                  layout="responsive"
+                  sizes={wide ? "(max-width: 600px) 92vw, 46vw" : "(max-width: 860px) 46vw, 30vw"}
+                />
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <section className={`wrap ${styles.block}`}>
+          <h2>Built with</h2>
+          <p className={styles.stack}>{project.stack.join(", ")}</p>
+        </section>
+      </article>
+
+      <Link href={`/works/${next.slug}`}>
+        <a className={styles.next} style={{ "--project": next.color, "--on-project": next.onColor }}>
+          <span className="wrap">
+            Next project
+            <strong>{next.title}</strong>
+          </span>
+        </a>
+      </Link>
     </Layout>
   );
-};
-
-export default Project;
+}
 
 export async function getStaticPaths() {
-  return {
-    paths: SITE.works.map((slug) => ({ params: { slug } })),
-    fallback: false,
-  };
+  return { paths: projects.map(({ slug }) => ({ params: { slug } })), fallback: false };
 }
 
 export async function getStaticProps({ params }) {
-  const { slug } = params;
-  if (!projectDetails[slug]) return { notFound: true };
-  return {
-    props: { slug },
-    revalidate: 3600,
-  };
+  return { props: { slug: params.slug } };
 }

@@ -4,13 +4,11 @@ export default function Document() {
   return (
     <Html lang="en">
       <Head>
-        <meta charSet="utf-8" />
-        <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <meta name="theme-color" content="#060606" />
+        <meta name="theme-color" content="#eceef6" />
         <link rel="icon" href="/favicon.ico" />
         <link
           rel="preload"
-          href="/fonts/SpaceGrotesk-Light.woff2"
+          href="/fonts/SpaceGrotesk-Variable.woff2"
           as="font"
           type="font/woff2"
           crossOrigin="anonymous"

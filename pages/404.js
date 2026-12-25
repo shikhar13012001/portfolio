@@ -1,41 +1,19 @@
-import { Container, Typography } from "@mui/material";
 import Link from "next/link";
 import Layout from "../Components/Layout";
+import styles from "../styles/Home.module.css";
 
-const NotFound = () => {
+export default function NotFound() {
   return (
-    <Layout title="Page Not Found" path="/404" noindex>
-      <Container
-        sx={{
-          width: "100%",
-          display: "flex",
-          flexDirection: "column",
-          justifyContent: "center",
-          alignItems: "center",
-          minHeight: "100vh",
-        }}
-      >
-        <Typography
-          variant="h1"
-          className="bg"
-          sx={{ fontSize: "clamp(160px, 30vw, 450px) !important" }}
-        >
-          404
-        </Typography>
-        <Typography
-          variant="body1"
-          className="GrayColor SpaceFont"
-          sx={{ fontWeight: 400 }}
-        >
-          The page you are looking for is not available
-        </Typography>
-        <Link href="/">
-          <a className="SpaceFont" style={{ marginTop: 24 }}>
-            ← Back to home
-          </a>
-        </Link>
-      </Container>
+    <Layout title="Page not found" path="/404" noindex>
+      <div className={`wrap ${styles.hero}`} style={{ minHeight: "70vh" }}>
+        <h1>There’s no page at this address.</h1>
+        <div className={styles.intro}>
+          <p>It may have moved when the site was rebuilt. The projects are all on the homepage.</p>
+          <Link href="/#projects">
+            <a className="button primary">See the work</a>
+          </Link>
+        </div>
+      </div>
     </Layout>
   );
-};
-export default NotFound;
+}

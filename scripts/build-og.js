@@ -1,0 +1,54 @@
+// Renders the 1200x630 share images in public/og. Run with `npm run og`.
+// Needs Playwright with Chromium, which is not a dependency of the site.
+const fs = require("fs");
+const path = require("path");
+const { chromium } = require("playwright");
+const projects = require("../data/projects");
+const profile = require("../data/profile");
+
+const root = path.join(__dirname, "../public");
+const uri = (file, type) =>
+  `data:${type};base64,${fs.readFileSync(path.join(root, file)).toString("base64")}`;
+const base = `<style>
+@font-face{font-family:G;src:url(${uri("fonts/Ginger.otf", "font/otf")})}
+@font-face{font-family:S;src:url(${uri("fonts/SpaceGrotesk-Variable.woff2", "font/woff2")});font-weight:300 700}
+*{margin:0;box-sizing:border-box}body{width:1200px;height:630px;display:flex;font:400 32px/1.38 S}
+h1{font:400 96px/1 G}</style>`;
+
+const home = `${base}<body style="background:#eceef6;color:#1f1cb0;flex-direction:column">
+<div style="flex:1;padding:58px 64px 0"><h1 style="font-size:91px;max-width:1080px">${profile.headline}</h1></div>
+<svg width="1200" height="150" style="background:#1f1cb0">${[32, 68, 118]
+  .map((y, r) =>
+    [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+      .map((i) => {
+        const w = 34 + ((i * 37 + r * 23) % 44);
+        const x = 20 + i * 98 + r * 17;
+        if (x < 606 && x + w > 590) return "";
+        // Bottom line: rejected outputs on their way back.
+        if (r === 2) return x > 560 || i % 2 ? "" : `<rect x="${x}" y="109" width="18" height="18" fill="#ff6257"/>`;
+        return `<rect x="${x}" y="${y - 9}" width="${w}" height="18" fill="${x > 600 ? "#eceef6" : "#8583e0"}"/>`;
+      })
+      .join("")
+  )
+  .join("")}<rect x="596" y="14" width="7" height="122" fill="#eceef6"/></svg></body>`;
+
+const card = (p) => `${base}<body style="background:${p.color};color:${p.onColor}">
+<div style="width:${p.videos ? 740 : 600}px;padding:62px 40px 54px 64px;display:flex;flex-direction:column">
+<h1 style="font-size:${p.title.length > 10 ? 100 : 92}px">${p.title}</h1><p style="margin-top:30px">${p.line}</p>
+<p style="margin-top:auto;font-size:26px">Shikhar Gupta, astralbuild.dev</p></div>
+<div style="flex:1;background:url(${uri(p.videos ? p.videos[0].poster : p.cover.src, p.videos ? "image/jpeg" : "image/png")}) ${p.videos ? "center" : "80% center"}/cover"></div></body>`;
+
+(async () => {
+  const browser = await chromium.launch();
+  fs.mkdirSync(path.join(root, "og"), { recursive: true });
+  await Promise.all(
+    [["home", home], ...projects.map((p) => [p.slug, card(p)])].map(async ([name, html]) => {
+      const page = await browser.newPage({ viewport: { width: 1200, height: 630 } });
+      await page.setContent(html);
+      await page.evaluate(() => document.fonts.ready);
+      await page.screenshot({ path: path.join(root, `og/${name}.jpg`), type: "jpeg", quality: 84 });
+    })
+  );
+  await browser.close();
+  console.log("Wrote share images");
+})();
