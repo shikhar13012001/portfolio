@@ -93,7 +93,7 @@
 .section {
   padding-top: clamp(80px, 9vw, 136px);
 }
-.section > h2,
+.section h2,
 .workTitle {
   max-width: 20ch;
   font-size: clamp(2.5rem, 5.2vw, 4.75rem);

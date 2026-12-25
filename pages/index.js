@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import Clip from "../Components/Clip";
+import LogoStrip from "../Components/LogoStrip";
 import Gate from "../Components/Gate";
 import Layout from "../Components/Layout";
 import profile from "../data/profile";
@@ -153,9 +154,12 @@ export default function Home() {
         ))}
       </section>
 
-      <section className={`wrap ${styles.section}`}>
-        <h2>Tools and background</h2>
-        <dl className={styles.facts}>
+      <section className={styles.section}>
+        <div className="wrap">
+          <h2>Skills and tools</h2>
+        </div>
+        <LogoStrip />
+        <dl className={`wrap ${styles.facts}`}>
           {profile.background.map((fact) => (
             <div key={fact.name}>
               <dt>{fact.name}</dt>

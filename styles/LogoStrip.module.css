@@ -1,0 +1,90 @@
+.strip {
+  margin-bottom: 40px;
+}
+.window {
+  overflow: hidden;
+  padding-block: 30px;
+  border-block: 1.5px solid var(--ink);
+  color: var(--ink);
+}
+.track {
+  display: flex;
+  width: max-content;
+  animation: slide 80s linear infinite;
+}
+.window:hover .track,
+.strip:has(input:checked) .track {
+  animation-play-state: paused;
+}
+.track ul {
+  display: flex;
+  flex: none;
+}
+.track li {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding-right: 60px;
+  font-size: 1.375rem;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.track svg {
+  flex: none;
+  width: 34px;
+  height: 34px;
+  fill: currentColor;
+}
+.pause {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  margin-top: 8px;
+  color: var(--muted);
+}
+.pause input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--ink);
+}
+@keyframes slide {
+  to {
+    transform: translateX(-50%);
+  }
+}
+@media (max-width: 600px) {
+  .window {
+    padding-block: 22px;
+  }
+  .track li {
+    gap: 10px;
+    padding-right: 36px;
+    font-size: 1.125rem;
+  }
+  .track svg {
+    width: 26px;
+    height: 26px;
+  }
+}
+/* Without motion the logos sit still and wrap, and nothing needs pausing. */
+@media (prefers-reduced-motion: reduce) {
+  .track {
+    width: auto;
+    animation: none;
+  }
+  .track ul {
+    flex: 1;
+    flex-wrap: wrap;
+    justify-content: center;
+    row-gap: 24px;
+    padding-inline: 24px;
+  }
+  .track li {
+    padding-inline: 18px;
+  }
+  .track ul + ul,
+  .pause {
+    display: none;
+  }
+}

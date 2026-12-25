@@ -62,12 +62,14 @@ A video editor in the browser for speed ramps. Draw a speed curve, and it retime
 
 Built with React, Zustand, HTML Canvas, FFmpeg.wasm, RIFE, Whisper.
 
-## Tools and background
+## Skills and tools
 
 - **Languages:** Java, Python, TypeScript, JavaScript, C++, Kotlin
-- **AI and data:** RAG, tool calling, MCP, Vercel AI SDK, LangChain, Azure OpenAI, Claude, Ollama, Whisper, LightGBM, Typesense
-- **Backend and infrastructure:** Spring Boot, Node.js, Express, Flask, PostgreSQL, Redis, Docker, Kubernetes, GitHub Actions, OpenTelemetry, Twilio
-- **Product:** Next.js, React, Remotion, FFmpeg, Canvas, terminal apps with Ink
+- **AI agents and LLMs:** RAG, tool calling, MCP, Claude, Azure OpenAI, Ollama, LangChain, Vercel AI SDK, LiveKit, Whisper
+- **Machine learning and search:** LightGBM, probabilistic record linkage, embeddings, Typesense, Pinecone
+- **Backend and data:** Spring Boot, Node.js, Express, Flask, PostgreSQL, MongoDB, Redis, Firebase, Twilio
+- **Infrastructure and testing:** Docker, Kubernetes, GitHub Actions, OpenTelemetry, Vercel, Playwright, Puppeteer, JUnit, JaCoCo
+- **Frontend and media:** Next.js, React, Sanity, Remotion, FFmpeg, Canvas, terminal apps with Ink
 - **Education:** Integrated Master’s (dual degree) in Information Technology, IIIT Gwalior, 2020 to 2025
 - **Competitive programming:** Codeforces Expert, highest rating 1660. LeetCode rating 1806. Ranked 170 of 22,000+ in Codeforces Round 863 (Div. 3)
 - **Open source:** [monk-minal, a typing test for the terminal](https://www.npmjs.com/package/monk-minal)

@@ -121,14 +121,25 @@ module.exports = {
   background: [
     { name: "Languages", text: "Java, Python, TypeScript, JavaScript, C++, Kotlin" },
     {
-      name: "AI and data",
-      text: "RAG, tool calling, MCP, Vercel AI SDK, LangChain, Azure OpenAI, Claude, Ollama, Whisper, LightGBM, Typesense",
+      name: "AI agents and LLMs",
+      text: "RAG, tool calling, MCP, Claude, Azure OpenAI, Ollama, LangChain, Vercel AI SDK, LiveKit, Whisper",
     },
     {
-      name: "Backend and infrastructure",
-      text: "Spring Boot, Node.js, Express, Flask, PostgreSQL, Redis, Docker, Kubernetes, GitHub Actions, OpenTelemetry, Twilio",
+      name: "Machine learning and search",
+      text: "LightGBM, probabilistic record linkage, embeddings, Typesense, Pinecone",
     },
-    { name: "Product", text: "Next.js, React, Remotion, FFmpeg, Canvas, terminal apps with Ink" },
+    {
+      name: "Backend and data",
+      text: "Spring Boot, Node.js, Express, Flask, PostgreSQL, MongoDB, Redis, Firebase, Twilio",
+    },
+    {
+      name: "Infrastructure and testing",
+      text: "Docker, Kubernetes, GitHub Actions, OpenTelemetry, Vercel, Playwright, Puppeteer, JUnit, JaCoCo",
+    },
+    {
+      name: "Frontend and media",
+      text: "Next.js, React, Sanity, Remotion, FFmpeg, Canvas, terminal apps with Ink",
+    },
     {
       name: "Education",
       text: "Integrated Master’s (dual degree) in Information Technology, IIIT Gwalior, 2020 to 2025",

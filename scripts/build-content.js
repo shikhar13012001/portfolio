@@ -48,7 +48,7 @@ ${jobs}
 
 ${own.map((p) => `### ${p.title}\n${p.role}, ${p.dates}. ${SITE}/works/${p.slug}\n\n${p.line} ${p.summary}\n\nBuilt with ${p.stack.join(", ")}.`).join("\n\n")}
 
-## Tools and background
+## Skills and tools
 
 ${background}`
 );
