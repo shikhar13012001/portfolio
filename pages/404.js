@@ -9,9 +9,7 @@ export default function NotFound() {
         <h1>There’s no page at this address.</h1>
         <div className={styles.intro}>
           <p>It may have moved when the site was rebuilt. The projects are all on the homepage.</p>
-          <Link href="/#projects">
-            <a className="button primary">See the work</a>
-          </Link>
+          <Link href="/#projects" className="button primary">See the work</Link>
         </div>
       </div>
     </Layout>

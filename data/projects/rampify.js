@@ -12,7 +12,10 @@ module.exports = {
   onColor: "#fdf8ea",
   role: "Creator and engineer",
   dates: "2025 to present",
-  links: [{ label: "Open the editor", href: "https://rampify-eight.vercel.app/" }],
+  links: [
+    { label: "Open the editor", href: "https://rampify-eight.vercel.app/" },
+    { label: "View the code", href: "https://github.com/shikhar13012001/rampify" },
+  ],
   cover: { src: `${dir}/background.png`, width: 1672, height: 941, alt: "Rampify editor with a car clip, a speed curve and presets" },
   demo: "ramp",
   flow: {

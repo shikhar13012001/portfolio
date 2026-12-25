@@ -148,3 +148,10 @@ video {
     transition: none !important;
   }
 }
+
+/* next/image sets width and height; let the container decide the size. */
+img {
+  display: block;
+  width: 100%;
+  height: auto;
+}

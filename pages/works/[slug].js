@@ -25,7 +25,13 @@ export default function Project({ slug }) {
       url,
       image: `${SITE.url}/og/${slug}.jpg`,
       keywords: project.stack.join(", "),
-      author: { "@type": "Person", name: SITE.name, url: `${SITE.url}/` },
+      author: {
+        "@type": "Person",
+        "@id": `${SITE.url}/#person`,
+        name: SITE.name,
+        url: `${SITE.url}/`,
+      },
+      sameAs: project.links.map((link) => link.href),
     },
     {
       "@context": "https://schema.org",
@@ -43,6 +49,7 @@ export default function Project({ slug }) {
       description={project.seoDescription}
       path={`/works/${slug}`}
       card={slug}
+      cardAlt={`${project.title}: ${project.line}`}
       jsonLd={jsonLd}
     >
       <article style={{ "--project": project.color, "--on-project": project.onColor }}>
@@ -97,7 +104,7 @@ export default function Project({ slug }) {
           </section>
         ) : (
           <div className={`wrap ${styles.media} ${styles.cover}`}>
-            <Image {...project.cover} alt={project.cover.alt} layout="responsive" sizes="(max-width: 1328px) 92vw, 1200px" priority />
+            <Image {...project.cover} alt={project.cover.alt} sizes="(max-width: 1328px) 92vw, 1200px" priority />
           </div>
         )}
 
@@ -156,7 +163,6 @@ export default function Project({ slug }) {
                 <Image
                   {...shot}
                   alt={shot.alt}
-                  layout="responsive"
                   sizes={wide ? "(max-width: 600px) 92vw, 46vw" : "(max-width: 860px) 46vw, 30vw"}
                 />
               </div>
@@ -170,14 +176,12 @@ export default function Project({ slug }) {
         </section>
       </article>
 
-      <Link href={`/works/${next.slug}`}>
-        <a className={styles.next} style={{ "--project": next.color, "--on-project": next.onColor }}>
+      <Link href={`/works/${next.slug}`} className={styles.next} style={{ "--project": next.color, "--on-project": next.onColor }}>
           <span className="wrap">
             Next project
             <strong>{next.title}</strong>
           </span>
-        </a>
-      </Link>
+        </Link>
     </Layout>
   );
 }

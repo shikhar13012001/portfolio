@@ -78,12 +78,26 @@ function createSim(width, height) {
   return { step, draw };
 }
 
+const REDUCED = "(prefers-reduced-motion: reduce)";
+const watchMotion = (onChange) => {
+  const query = window.matchMedia(REDUCED);
+  query.addEventListener("change", onChange);
+  return () => query.removeEventListener("change", onChange);
+};
+
 export default function Gate() {
   const canvasRef = React.useRef(null);
   const countRef = React.useRef(null);
   const live = React.useRef({ checking: true, playing: true, escaped: 0, redraw: () => {} });
   const [checking, setChecking] = React.useState(true);
-  const [playing, setPlaying] = React.useState(true);
+  // Plays by default, unless the visitor prefers less motion. The button overrides both.
+  const reduced = React.useSyncExternalStore(
+    watchMotion,
+    () => window.matchMedia(REDUCED).matches,
+    () => false
+  );
+  const [choice, setChoice] = React.useState(null);
+  const playing = choice ?? !reduced;
 
   React.useEffect(() => {
     const canvas = canvasRef.current;
@@ -140,10 +154,6 @@ export default function Gate() {
       state.start();
     };
 
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      state.playing = false;
-      setPlaying(false);
-    }
     const resizer = new ResizeObserver(resize);
     resizer.observe(canvas);
     const watcher = new IntersectionObserver(([entry]) => {
@@ -158,6 +168,11 @@ export default function Gate() {
     };
   }, []);
 
+  React.useEffect(() => {
+    live.current.playing = playing;
+    if (playing) live.current.start();
+  }, [playing]);
+
   const toggleCheck = () => {
     const on = !live.current.checking;
     live.current.checking = on;
@@ -165,12 +180,7 @@ export default function Gate() {
     setChecking(on);
     live.current.redraw();
   };
-  const togglePlay = () => {
-    const on = !live.current.playing;
-    live.current.playing = on;
-    setPlaying(on);
-    if (on) live.current.start();
-  };
+  const togglePlay = () => setChoice(!playing);
 
   return (
     <section className={styles.gate} aria-label="What a check does">

@@ -15,5 +15,4 @@ description: How share images, sitemap.xml, llms.txt and resume.md are produced.
 - Run both after changing `data/`, and commit the results.
 - Each route has its own canonical URL and share image. `Components/Layout.js` sets them.
 - `llms.txt` is a convenience for AI tools. Google Search does not use it for ranking.
-- `public/files/RESUME.pdf` is not generated. If experience or project facts change, tell
-  Shikhar the PDF needs the same edit.
+- `npm run resume` rebuilds `public/files/RESUME.pdf` from the same data. Keep it to one page.

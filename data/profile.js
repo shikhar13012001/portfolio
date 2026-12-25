@@ -86,6 +86,28 @@ module.exports = {
       ],
     },
   ],
+  // Only shown in the PDF resume.
+  education: [
+    {
+      name: "IIIT Gwalior",
+      text: "Dual degree (Integrated Master’s) in Information Technology, CGPA 7.02",
+      dates: "2020 to 2025",
+    },
+    {
+      name: "CMS Kanpur Road, Lucknow",
+      text: "ISC Class XII 95.6% (2019), Class X 93.6% (2017)",
+      dates: "",
+    },
+  ],
+  achievements: [
+    {
+      name: "Codeforces",
+      href: "https://codeforces.com/contests/with/_vladimir_",
+      text: "Expert, highest rating 1660. Ranked 170 of 22,000+ in Round 863 (Div. 3) and 1313 of 18,000+ in Round 794 (Div. 2)",
+    },
+    { name: "LeetCode", href: "https://leetcode.com/shikhar2001/", text: "Rating 1806, best rank 171" },
+    { name: "Google Hash Code", text: "Rank 1898" },
+  ],
   background: [
     { name: "Languages", text: "Java, Python, TypeScript, JavaScript, C++, Kotlin" },
     {

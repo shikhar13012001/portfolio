@@ -10,6 +10,7 @@ import styles from "../styles/Home.module.css";
 
 const person = {
   "@type": "Person",
+  "@id": `${SITE.url}/#person`,
   name: SITE.name,
   url: `${SITE.url}/`,
   image: `${SITE.url}${SITE.profileImage}`,
@@ -17,13 +18,20 @@ const person = {
   email: SITE.email,
   jobTitle: "Software Engineer",
   worksFor: { "@type": "Organization", name: "American Express" },
+  alumniOf: { "@type": "CollegeOrUniversity", name: "IIIT Gwalior" },
   address: { "@type": "PostalAddress", addressLocality: "Bengaluru", addressCountry: "IN" },
   knowsAbout: ["AI agents", "Developer tools", "Backend systems", "Record linkage", "Test generation"],
   sameAs: Object.values(SITE.socials),
 };
 const jsonLd = [
   { "@context": "https://schema.org", "@type": "ProfilePage", url: `${SITE.url}/`, mainEntity: person },
-  { "@context": "https://schema.org", "@type": "WebSite", name: SITE.name, url: `${SITE.url}/` },
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    name: SITE.name,
+    url: `${SITE.url}/`,
+    author: { "@id": `${SITE.url}/#person` },
+  },
 ];
 
 const colours = (project) => ({ "--project": project.color, "--on-project": project.onColor });
@@ -85,15 +93,11 @@ export default function Home() {
           <div className={`wrap ${styles.feature}`}>
             <div>
               <h3>
-                <Link href={`/works/${feature.slug}`}>
-                  <a>{feature.title}</a>
-                </Link>
+                <Link href={`/works/${feature.slug}`}>{feature.title}</Link>
               </h3>
               <p className={styles.line}>{feature.line}</p>
               <p className={styles.more}>{feature.summary}</p>
-              <Link href={`/works/${feature.slug}`}>
-                <a className="button">How {feature.title} works</a>
-              </Link>
+              <Link href={`/works/${feature.slug}`} className="button">How {feature.title} works</Link>
             </div>
             <Clip
               src="/works/postmortemeng/clips/preview.mp4"
@@ -107,18 +111,14 @@ export default function Home() {
             <article className={styles.block} style={colours(project)} key={project.slug}>
               <div>
                 <h3>
-                  <Link href={`/works/${project.slug}`}>
-                    <a>{project.title}</a>
-                  </Link>
+                  <Link href={`/works/${project.slug}`}>{project.title}</Link>
                 </h3>
                 <p className={styles.line}>{project.line}</p>
                 <p className={styles.more}>{project.summary}</p>
-                <Link href={`/works/${project.slug}`}>
-                  <a className="button">How {project.title} works</a>
-                </Link>
+                <Link href={`/works/${project.slug}`} className="button">How {project.title} works</Link>
               </div>
               <div className={styles.shot}>
-                <Image {...project.cover} alt={project.cover.alt} layout="responsive" sizes="(max-width: 800px) 90vw, 45vw" />
+                <Image {...project.cover} alt={project.cover.alt} sizes="(max-width: 800px) 90vw, 45vw" />
               </div>
             </article>
           ))}
@@ -135,9 +135,7 @@ export default function Home() {
               <p>{job.dates}</p>
               <p>{job.place}</p>
               {job.project ? (
-                <Link href={`/works/${job.project}`}>
-                  <a>More about {job.company}</a>
-                </Link>
+                <Link href={`/works/${job.project}`}>More about {job.company}</Link>
               ) : null}
             </header>
             <ul>

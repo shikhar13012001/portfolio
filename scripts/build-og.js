@@ -49,6 +49,28 @@ const card = (p) => `${base}<body style="background:${p.color};color:${p.onColor
       await page.screenshot({ path: path.join(root, `og/${name}.jpg`), type: "jpeg", quality: 84 });
     })
   );
+  // Site icons: the S from the display font, thickened so it survives small sizes.
+  for (const [name, size] of [["icon-192.png", 192], ["apple-touch-icon.png", 180], ["icon-48.png", 48]]) {
+    const page = await browser.newPage({ viewport: { width: size, height: size } });
+    await page.setContent(
+      `${base}<body style="width:${size}px;height:${size}px;background:#1f1cb0;color:#eceef6;align-items:center;justify-content:center"><span style="font:${size}px/1 G;-webkit-text-stroke:${size * 0.03}px #eceef6;transform:translateY(${size * 0.09}px)">S</span></body>`
+    );
+    await page.evaluate(() => document.fonts.ready);
+    await page.screenshot({ path: path.join(root, name) });
+  }
+  // An .ico file can simply wrap a PNG.
+  const png = fs.readFileSync(path.join(root, "icon-48.png"));
+  const head = Buffer.alloc(22);
+  head.writeUInt16LE(1, 2);
+  head.writeUInt16LE(1, 4);
+  head.writeUInt8(48, 6);
+  head.writeUInt8(48, 7);
+  head.writeUInt16LE(1, 10);
+  head.writeUInt16LE(32, 12);
+  head.writeUInt32LE(png.length, 14);
+  head.writeUInt32LE(22, 18);
+  fs.writeFileSync(path.join(root, "favicon.ico"), Buffer.concat([head, png]));
+  fs.unlinkSync(path.join(root, "icon-48.png"));
   await browser.close();
   console.log("Wrote share images");
 })();

@@ -11,6 +11,7 @@ const nextConfig = {
       "/works/louvre",
       "/works/louvre-meaux",
       "/works/prospero",
+      "/works/stimuler",
     ];
     return [
       // The resume, GitHub profile and older listings still link to the
@@ -35,6 +36,8 @@ const nextConfig = {
     // Vercel Speed Insights' known script + beacon hosts. form-action is
     // scoped to 'self' plus getform.io, which is where the contact form
     // actually posts (a plain HTML form submit, not fetch/XHR).
+    // Builds use --webpack because Turbopack adds an inline script that this
+    // policy blocks, which would leave every button on the site dead.
     const csp = [
       "default-src 'self'",
       "script-src 'self' https://va.vercel-scripts.com",
